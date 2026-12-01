@@ -1,0 +1,425 @@
+# Intel OS Development Engineer — 7-day plan
+
+Interview: Wednesday 9 December 2026, with Kumar Kaushlendra.
+Days: Wednesday 2 December through Tuesday 8 December.
+About 5 hours a day: morning block, then 7:00–10:00 pm. One C program each day.
+
+Paste one session into the work-laptop AI with this instruction:
+
+> Teach only this session. Use the mechanism in the block as the source of truth. Ask me to explain it back in thirty seconds, then for five minutes. Interrupt vague answers. Do not invent projects, files, or functions that are not written here.
+
+## Facts that override a generic answer
+
+- Kernel work starts February 2024 at Infobell, contracted to AMD. IBM (November 2022–July 2023) was production Linux, not kernel patches. August 2023–February 2024 was the embedded course. Do not say “3+ years of kernel development.” Total professional time is about three and a half years. Kernel time is about two years and nine months.
+- There is no multithreaded Linux kernel project and no heap memory manager on the resume. Do not prepare those. The projects are the SNP port, the firmware launch bug, the P-state integration, OpenBMC bring-up, and distro backports.
+- You ported and integrated. You did not write KVM or `amd-pstate` from scratch. If you cannot name a file, say what you measured. Do not invent a symbol.
+- `schedutil` chooses a target. `amd-pstate` writes the CPPC desired register. The CPU picks the frequency. Do not describe a userspace policy daemon as the normal path.
+- C-states are idle. P-states are performance while the core is running.
+- `volatile` is not a lock and not a memory barrier.
+
+Masterclass sections, if that tree is on the machine: skip Weeks 1–7. Named files below are under `system_programming_masterclass/`. Linux 6.12 names are from commit `adc218676eef`.
+
+---
+
+# Day 1 — Wednesday 2 December — OS fundamentals
+
+Goal: process, thread, context switch, syscall shape, and the lock choice. Scheduling formulas are names, not the day’s center.
+
+## 6:30–7:30 — OS architecture
+
+Cover: OS versus kernel, monolithic versus microkernel, user mode versus kernel mode, rings, three entries into the kernel.
+
+Say: the kernel is the privileged part. Linux is monolithic: filesystems and drivers run in kernel mode in the same address space, separated by convention and locks. User code is ring 3. A system call, a fault, or an interrupt enters ring 0 on a kernel stack. A microkernel moves servers to user mode and pays a crossing for each service. Linux did not.
+
+System call, first version: number in `rax`, arguments in `rdi`, `rsi`, `rdx`, `r10`, `r8`, `r9`, `syscall` instruction, kernel stack, table dispatch, result in `rax`. A pointer argument is a user virtual address. The kernel copies it. It does not trust it.
+
+Interrupt versus exception: an exception comes from the instruction stream (a page fault is a fault; the instruction has not retired). An interrupt comes from a device or another CPU. A system call on modern x86 is the `syscall` instruction, not a hardware IRQ.
+
+Masterclass: `08-user-mode-syscalls-and-ipc/sections/day-001-ring3-gdt-tss-iret.md`.
+
+## 7:30–8:00 — process and thread
+
+A process is a `task_struct`: pid, `mm`, files, credentials, signal state, kernel stack. The ELF file is not the process. A thread is another `task_struct` sharing `mm`. It has its own stacks and registers. `pthread_create` is `clone` with the flags that share the address space. Kernel threads are `task_struct`s with no user `mm`. User threads are the pthread ones.
+
+Masterclass: `10-linux-processes-and-signals/sections/day-001-process-mental-model.md` and `11-threads-and-concurrency/sections/day-001-threads-processes-clone-stacks-tls.md`.
+
+## 7:00–7:40 — fork, exec, wait, zombie, context switch
+
+`fork` duplicates the task. Pages stay shared until a write (copy-on-write). `execve` replaces the address space and keeps the pid. `wait` collects the exit word. A zombie has exited and has not been waited for. An orphan is reparented, usually to init. The zombie is the one to define carefully.
+
+Context switch: save the outgoing registers and stack pointer, switch the kernel stack, write CR3 if the `mm` changes, restore the incoming registers. The scheduler already chose the next task. A thread switch inside one process does not change CR3. That is why it is cheaper.
+
+Masterclass: week 10 days 2 and 3; `15-linux-scheduler-evolution/sections/day-003-runqueue-switch.md`.
+
+## 7:40–8:10 — scheduling, names only
+
+Preemptive: the kernel can take the CPU away. Non-preemptive: the task runs until it blocks or yields. Linux is preemptive. Know FCFS, round robin, priority, and SJF as textbook names and one flaw each (convoy effect, RR quantum, starvation, SJF needs the future). Do not derive formulas. The Linux policy you should be able to point at is a fair run queue, not SJF.
+
+## 8:10–8:50 — synchronization
+
+Race: two contexts update the same data and the result depends on the interleaving. Critical section: the code that touches that data.
+
+Mutex: sleeps, has an owner task, process context only. Spinlock: busy-waits, owner is the CPU, so that CPU must not sleep and must not take an interrupt that wants the same lock. `spin_lock_irqsave` disables local IRQs for that window. Semaphore: a count, not an owner like a mutex. Atomic: one counter or flag, not a multi-field structure.
+
+Deadlock needs mutual exclusion, hold and wait, no preemption of the resource, and circular wait. The fix you describe is a lock order.
+
+Priority inversion, one sentence: a low-priority holder of a sleeping lock delays a high-priority waiter. Priority inheritance boosts the holder. Do not spend longer than that.
+
+`volatile` does not make this correct.
+
+## 8:50–9:10 — IPC, one sentence each
+
+Pipe: byte stream, related processes, no message boundaries. FIFO: a pipe with a name. Shared memory: same frames in two address spaces, you still need a lock. Message queue: bounded messages, copy. Signal: an async event, not a data path. Socket: local or network, the IBM work used this for connectivity, not as a kernel networking project.
+
+## 9:10–10:00 — C: one scheduler, then revision
+
+Implement FCFS or round robin, not both. Each process has id, arrival, burst. Print order, waiting time, turnaround, average waiting. Structures and arrays. `-Wall -Wextra`. Edge: all arrive at 0; one process; arrival after the CPU goes idle.
+
+Then, notes closed: process versus thread, context switch, mutex versus spinlock, syscall flow.
+
+Ninety-second intro, once:
+
+> I have done Linux kernel work since February 2024 at Infobell, on AMD EPYC trees from 5.10 through 6.8. The work is downstream ports and platform enablement: SEV-SNP on openEuler 6.6, the amd-pstate and CPPC path, and RAS, perf, and paging for those distros. Before that, nine months of production Linux at IBM, then an embedded course. I debug across QEMU, KVM, and firmware, then prove the fix with a repro or with LKP, Avocado, or ELVES.
+
+---
+
+# Day 2 — Thursday 3 December — C, system calls, kernel execution
+
+Goal: pointers, the `read` path, and why interrupt context cannot sleep. A character driver is the vocabulary, not a project you claim.
+
+## 6:30–7:30 — C memory model
+
+Pointers, `*` versus `+`, `p[i]` means `*(p + i)`, pointer decay of an array argument, `sizeof` on an array versus on a pointer. Stack dies when the function returns. Heap lives until `free`. `malloc` does not zero. `calloc` does. `realloc` may move. `free` twice, use after `free`, and returning a local address are the three bugs.
+
+`const int *p` and `int * const p`. `volatile` means the compiler must actually load and store. It is not atomic. Struct padding is alignment. A function pointer is how a `file_operations` table works.
+
+Rewrite `find_byte` and `mem_copy` in `os-interview/c/00-pointers.c` with `*` and `++`, no `[]`. Return the original `dst`. The program must print `ok`.
+
+Masterclass: `03-c-toolchain-and-startup/sections/day-001-pointers-arrays-and-strings.md` and `day-002-structures-unions-and-function-pointers.md`.
+
+## 7:30–8:00 — file descriptors and one syscall
+
+`open`, `read`, `write`, `close`. The fd is an index into the process file table. The table entry points at a kernel open-file object, which has the offset and the `file_operations`. `read` can return a short count. Blocking waits. Non-blocking returns `EAGAIN`. `select`, `poll`, and `epoll` wait for readiness. Know epoll as the one that scales. `ioctl` is a device-specific command on an fd. `mmap` maps the object into the address space. Friday’s memory day is the page fault under that mapping. Today, say what the syscall is.
+
+`fork` / `exec` / `wait` you already said yesterday. `pthread_create` / `pthread_join`, mutex, condition variable: the waiter loops on the predicate.
+
+Masterclass: `12-linux-io-and-readiness/sections/day-001-descriptors-open-files-and-offsets.md` and `day-002-read-write-short-io-and-nonblocking.md`.
+
+## 7:00–7:40 — kernel tree and modules, at interview depth
+
+You should be able to point at `kernel/`, `mm/`, `arch/x86/`, `drivers/`, `fs/`, `virt/kvm/`. A module has `module_init` and `module_exit`. `insmod`, `rmmod`, `lsmod`. `printk` goes to the kernel log; `dmesg` reads it. A parameter is `module_param`. An exported symbol is visible to other modules. `_GPL` exports are for GPL modules.
+
+Do not spend the hour compiling a kernel. If headers exist, a hello module that prints on init and exit is enough. If they do not, draw `module_init` on paper.
+
+## 7:40–8:30 — kernel memory and context
+
+`kmalloc` is physically contiguous, small, slab on top of the buddy allocator. `vmalloc` is virtually contiguous and can be physically scattered. `GFP_KERNEL` may sleep. `GFP_ATOMIC` must not, and it can fail. Process context may sleep. Hard IRQ, softirq, and any path that holds a spinlock are atomic. `mutex_lock` there is a bug. Defer with a workqueue. `copy_from_user` and `copy_to_user` are the checked copies. The kernel stack is small. Do not put large arrays on it.
+
+The kernel linked list is `list_head`: the node is embedded in the object, and `container_of` recovers the object.
+
+Masterclass: `13-virtual-memory-faults-and-reclaim/sections/day-005-physical-pages-zones-buddy-and-numa.md` (allocator half only) and `14-kernel-entry-contexts-and-interrupts/sections/day-006-preemption-atomic-context-and-sleepability.md`.
+
+## 8:30–8:50 — character driver, the map only
+
+Device number, `cdev`, `file_operations` (`open`, `read`, `write`, `release`, `unlocked_ioctl`), `cdev_add`, and the reverse on the way out. procfs is for kernel status. sysfs is the device model, one value per file. Your P-state work shows up in cpufreq sysfs, not as a character device. Say that.
+
+## 8:50–9:40 — C: command processor
+
+INSERT, DELETE, SEARCH, DISPLAY on a linked list or a dynamic array. Reject a bad command. Free everything. `-Wall -Wextra`. This is double pointers if you pass `node **` to update the head.
+
+## 9:40–10:00 — revision, notes closed
+
+Syscall versus libc wrapper. `kmalloc` versus `vmalloc`. Process context versus interrupt context. Why a hard IRQ cannot sleep.
+
+---
+
+# Day 3 — Friday 4 December — debugging, and the first real bug
+
+Goal: read a trace, and tell one AMD bug with evidence. The tool list is “when I would reach for it,” not a product tour.
+
+## 6:30–7:20 — logs, oops, panic
+
+`printk`, `pr_err`, `pr_info`, `pr_debug`. Levels. `dmesg`. An oops is a fault the kernel caught and printed: RIP, the faulting address, the call trace, and taint flags. A panic stops the machine. Read the trace from the top function that is yours or from the first function you recognize. A NULL dereference is a load or store near address 0. Symbol names come from `kallsyms`. A taint flag means the kernel was marked by an external module, a warning, or a prior oops. Say which question it answers.
+
+## 7:20–8:00 — tools, one use each
+
+- `strace`: user-space syscalls.
+- GDB: user process, or a kgdb session if you have a second machine. You do not need to set kgdb up today.
+- `ftrace` / function graph / `trace-cmd`: which kernel function ran.
+- `perf`: counters, cycles, where time went. IBS is AMD’s sampler. PEBS is Intel’s.
+- `cscope` or an index: find the function.
+- crash and kdump: inspect a vmcore after a panic. You name them. You do not have to produce a vmcore today.
+- lockdep: lock-order and IRQ-unsafe lock bugs.
+- KASAN: use-after-free and out-of-bounds in kernel builds that enable it.
+- KCSAN: data races.
+- kmemleak: kernel allocations never freed.
+- UBSAN: undefined behavior.
+
+ftrace versus perf: ftrace shows the path. perf shows the cost.
+
+Masterclass: `16-kernel-synchronization-memory-ordering-and-rcu/sections/day-007-lockdep-kcsan-rcu-stalls-and-debug-report.md` for lockdep and KCSAN only.
+
+## 7:00–8:00 — how you actually debug
+
+Order: reproduce, save `dmesg` and the exact tree, find the subsystem from the trace, read the function, check what changed (`git log`, `git bisect` if it used to work), fix, rerun the same repro, then the regression suite you already use (LKP, Avocado, ELVES).
+
+Scenarios, one sentence of first evidence:
+
+- Boot panic: last line on the console, firmware versus kernel.
+- Oops: RIP and the object that was NULL.
+- Use-after-free: KASAN report names the alloc and the free.
+- Leak: kmemleak or a growing slab in `/proc/slabinfo`.
+- Deadlock: lockdep, or two tasks stuck in `mutex_lock` in the hung-task trace.
+- Soft lockup: a CPU spent too long in kernel without scheduling. Often a spin or a stuck IRQ.
+- Hung task: a task slept in D state too long.
+- Probe failure: the driver’s `probe` returned an error. `dmesg` has the line. The device did not bind.
+- Guest launch failure: this is your SNP bug. Do not use a toy example for it.
+
+`git bisect`: good, bad, it checks out a midpoint, you test, you mark, it narrows the commit. You need a reliable repro.
+
+## 8:00–8:50 — two resume bugs, spoken
+
+1. SNP guest launch. Symptom, successful launch ioctls, RMP entries present, guest fetches that did not match the OVMF layout, fix, attestation. Write the missing firmware fact in the margin if you now remember the region or GUID.
+2. One other: an OpenBMC boot that never reached Linux, or a P-state request that did not move the feedback counter. Symptom, what you read, cause, how you proved the fix.
+
+If the second one is fuzzy, say so in your notes. Do not invent a panic you did not debug.
+
+## 8:50–9:40 — C: 2D error matrix
+
+Allocate `int **` with a checked `malloc` per row. Find the most frequent code. Row sums and column sums. Free in reverse. Reject zero or negative dimensions. This is double-pointer practice, not a kernel skill. Keep it inside the hour.
+
+## 9:40–10:00 — revision
+
+Explain an oops from the top of the trace. ftrace versus perf. When KASAN versus KCSAN. Then story 1 once, notes closed.
+
+---
+
+# Day 4 — Saturday 5 December — KVM and SEV-SNP
+
+Goal: the port and the launch bug at the level of data structures.
+
+## 8:00–8:40 — virtualization shape
+
+KVM is a kernel module. On EPYC it uses SVM: `VMRUN`, a VMCB. Intel VT-x uses `VMLAUNCH` / `VMRESUME` and a VMCS. QEMU is the userspace process: it allocates memory, loads firmware, and issues ioctls (`KVM_CREATE_VM`, `KVM_CREATE_VCPU`, `KVM_RUN`) on `/dev/kvm`. KVM runs the guest. Libvirt is a management layer above QEMU. You have used libvirt. You do not need its internals.
+
+A VM exit leaves guest mode because of an I/O instruction, a fault the hypervisor must handle, an interrupt, or a hypercall. It is not a process context switch. The hypervisor’s kernel path runs, then `VMRUN` again.
+
+Type 1 versus type 2 is a textbook split. Say: KVM executes in the kernel; QEMU is the user process that owns the devices and the launch. Do not call the whole stack “type 2” and stop.
+
+Nested paging: the guest’s page tables translate guest virtual to guest physical. NPT (AMD) or EPT (Intel) translates guest physical to host physical. Shadow page tables are the older software alternative. A nested page fault is an NPT miss, handled by KVM, not by the guest.
+
+## 8:40–9:20 — addresses and the IOMMU
+
+Guest virtual, guest physical, host physical. The TLB caches translations. After a page-table change the matching TLB entry is invalidated. The IOMMU translates device DMA. A guest physical address is not a legal DMA address unless the IOMMU maps it. AMD-Vi is AMD’s IOMMU. VT-d is Intel’s.
+
+Private versus shared is the SNP split. Draw it before the next block.
+
+## 9:20–10:20 — SEV, SEV-ES, SNP
+
+SEV encrypts guest RAM with a key the hypervisor does not hold. SEV-ES also encrypts register state. The hypervisor sees guest GPRs through the GHCB, a shared page with a defined layout, used for `VMGEXIT`. SNP adds integrity. The reverse map table records, per 4K page, hypervisor versus guest-ASID ownership, and whether the page is immutable. The hypervisor cannot silently alias a guest page. A bad RMP update is an RMP failure on VM exit, or a guest fault that looks like corruption.
+
+SNP page state you should say: the page is hypervisor-owned, or it has been assigned to the guest and measured, or it is shared. Reassignment is an explicit transition, not a store.
+
+The AMD Secure Processor measures the launch. The attestation report is that measurement plus platform identity. If you move a measured page, the report changes.
+
+`guest_memfd` backs private memory. It is not mapped into the host like normal guest RAM. `KVM_MEMORY_ATTRIBUTE_PRIVATE` marks a guest physical range. Making it private updates the RMP. Shared memory is the GHCB and anything the guest and host agree is not secret. Private to shared: the guest asks, KVM updates the attribute, the RMP entry goes back to the hypervisor, the contents are no longer secret.
+
+Your port: openEuler OLK-6.6 already had live migration and Hygon CSV. You adapted the upstream private-memory and `guest_memfd` path onto that tree and kept those paths working. Across 5.10–6.8 the same idea had to match the distro’s KVM, not current upstream line-for-line.
+
+Intel names, offered by you: TDX, Secure EPT instead of the RMP, `TDCALL` instead of a GHCB `VMGEXIT`. You have not shipped TDX.
+
+Write down the files and fields you actually touched. If the list is short, the list is short.
+
+## 10:20–10:35 — break
+
+## 10:35–11:20 — launch failure
+
+`SNP_LAUNCH_START`, `SNP_LAUNCH_UPDATE` (encrypt, RMP, measure), `SNP_LAUNCH_FINISH`, guest reset into OVMF. OVMF must place the CPUID page, the secrets page, and the measured regions where the launch and the guest agree.
+
+Your evidence: launch ioctls succeeded, RMP entries were present, the guest’s first fetches did not match that firmware map. The fix aligned the EDK2 layout. Attestation checked it because the measurement covers the layout.
+
+Fill in: which region, which address or GUID, what the guest fetched. Empty brackets are the thing you look up before Monday, not a story you invent.
+
+## 11:20–12:10 — C: block states
+
+An array of blocks: address, size, state `PRIVATE` or `SHARED`. Allocate, release, reject a bad transition (private to private, free to shared without an owner, double free). Print the table. Bitmask the state if you want the bitwise practice. No `malloc` per operation after the initial array.
+
+## 7:00–8:00 — say both SNP stories
+
+Five minutes for the port. Three minutes for the launch bug. Notes closed.
+
+---
+
+# Day 5 — Sunday 6 December — drivers, CPPC, P-state
+
+Goal: the five-minute P-state story, with the Intel register beside it.
+
+## 8:00–8:50 — device model, only what a cpufreq driver uses
+
+Bus, device, driver. A platform driver binds on an ACPI id. `probe` finds `_CPC`, registers with cpufreq, creates sysfs. `remove` reverses it. PCI is a different bus: configuration space, BAR, enumeration. Your P-state driver is not a PCI `probe` of a NIC.
+
+Interrupt reminder: top half acknowledges and must not sleep. Softirq and tasklet stay atomic. A workqueue may sleep. MMIO is a load or store to a mapped register. An I/O port is `in` / `out`. An MSR is `rdmsr` / `wrmsr`, privileged. DMA needs a physical address and, if an IOMMU is on, a map. Do not claim a DMA bug you did not fix.
+
+Masterclass for PCI enumeration only: `09-filesystems-and-virtual-devices/sections/day-005-pci-enumeration-and-bars.md`.
+
+## 8:50–9:40 — P-states and C-states
+
+A P-state is a performance request while the core is in C0. A C-state is idle. Deeper C-states save power and cost more to wake. A higher P-state request does nothing useful if the core is asleep.
+
+ACPI `_CPC` publishes desired, minimum, maximum, energy-performance preference, and a feedback counter. `amd-pstate` writes desired, through shared memory or an MSR. The MSR path is the low-latency one. `acpi-cpufreq` is the older table driver. `schedutil` computes utilization on a wake or a tick and calls the driver. `performance` asks for the max. Userspace can cap it through sysfs (`scaling_max_freq`, the governor). The value you read back is the feedback counter or aperf/mperf.
+
+Hardware-controlled means the CPU picks the frequency from your request and its own limits. You do not write a PLL register.
+
+Intel: `intel_pstate` active mode, `IA32_HWP_REQUEST` holds minimum, maximum, desired, and EPP. You have not shipped that. The shape is the same.
+
+Why a write would change nothing: wrong `_CPC` field, write on the wrong CPU, or the core in a deep C-state.
+
+## 9:40–10:00 — break
+
+## 10:00–11:00 — your driver, five minutes then the interruptions
+
+Say: platform, tree, `schedutil` to the CPPC register, what you changed, how you knew the frequency moved, one failure. Concurrency: a governor update and a sysfs write can meet. The update runs on that CPU. A mutex is legal in that process context. A spinlock is what you use if a timer or interrupt touches the same state.
+
+Write the real files in the margin. Empty margin means you look them up before Tuesday, and you do not invent them in the mock.
+
+Interruptions to survive: What is a P-state? What is a C-state? What does the driver write? What does the CPU decide? What did you change? What is HWP?
+
+## 11:00–11:40 — the platform list, one real line or a clean “I integrated this”
+
+- PCIe: config space identifies the device, a BAR is the window, link training sets width and speed, AER is the error report, `lspci -vv` shows it.
+- IOMMU: DMA translation. A failure is a fault on a device address that is not mapped.
+- EDAC / MCE: corrected ECC is logged. Uncorrected can be fatal. EDAC decodes toward a DIMM. EINJ / ENPIJ injects. Name an injection only if you ran it.
+- Perf / IBS: a counter is a total. IBS can give an IP.
+- resctrl / PQoS: cache or bandwidth per cgroup. Intel calls it RDT (CAT, CMT, MBA).
+- MSR and CPUID: CPUID tells you the feature. The MSR is the register. A wrong MSR is a general-protection fault.
+
+## 11:40–12:20 — BMC and firmware
+
+OpenBMC: you read the host console and the BMC log for a boot that never reached Linux. The last line separates a firmware hang from a kernel hang. Redfish is the HTTP API. IPMI is the older command set. SEL is the system event log. UEFI is the firmware that hands off to the bootloader. BIOS is the older name. EDK2 is the codebase. Your SNP bug was an EDK2 layout mismatch, not a BIOS menu setting.
+
+## 2:00–2:50 — C: performance-state table
+
+A struct per state: frequency, performance level. An array per CPU. A function pointer for “apply this state” so you practice one. Reject a bad CPU id and a level the table does not have. Print the active state. No hardware.
+
+## 7:00–7:40 — intro, then the P-state story
+
+Notes closed.
+
+---
+
+# Day 6 — Monday 7 December — memory, C, and the small gaps
+
+Goal: four-level and five-level paging, then the C you can still be asked to write. Networking and the job-description extras stay inside their time boxes.
+
+## 6:30–7:30 — virtual memory
+
+A virtual address is translated through page tables rooted at CR3. A VMA says the process is allowed to use the range. A PTE names the frame. The TLB caches the translation. Demand paging: a VMA can exist with an empty PTE until the first touch.
+
+Four-level, 4K pages: 48-bit canonical virtual addresses. Bits 63:48 copy bit 47. Indexes of 9 bits: PGD, PUD, PMD, PTE, then a 12-bit offset.
+
+Five-level is on your resume. `CR4.LA57` adds PML5. Addresses become 57 bits. Bits 63:57 copy bit 56. It is chosen at boot. Software that assumes the 47-bit hole breaks.
+
+Page fault: CPU faults, CR2 has the address, the error code says not-present versus protection, user versus kernel, write versus execute. No VMA, or a write that is not copy-on-write, is `SIGSEGV`. Anonymous first touch allocates and zeroes. File-backed fault uses the page cache. Copy-on-write, including after `fork`, copies the page and points the writer’s PTE at the copy. Then that TLB entry is invalidated and the instruction retries.
+
+Minor fault: the page was already in memory. Major fault: it had to be read from backing storage.
+
+Buddy allocator: physical pages in power-of-two blocks. Slab: caches of same-sized objects on top of the buddy allocator. `kmalloc` comes from there.
+
+IOMMU, one sentence, already said on Saturday.
+
+Masterclass: `13-virtual-memory-faults-and-reclaim/sections/day-001-address-spaces-vmas-page-tables-and-tlb.md` and `day-002-page-faults-demand-paging-and-zero-fill.md`.
+
+Page-replacement algorithms: LRU is the idea. Linux uses a two-list approximation and reclaim. Do not derive the optimal algorithm.
+
+## 7:30–8:00 — concurrency you might still be asked
+
+Memory barrier: stores become visible to other CPUs in the order you require. `volatile` does not do this. An atomic or a lock does the ordinary case. `spin_lock_irqsave` is the interrupt-safe lock. A reader-writer lock allows concurrent readers. RCU, one sentence: readers do not take a lock, the writer waits a grace period before freeing. Per-CPU data avoids the lock when each CPU has its own counter. Lock order prevents deadlock.
+
+You do not need the RCU implementation.
+
+Masterclass: `16-kernel-synchronization-memory-ordering-and-rcu/sections/day-002-atomics-memory-ordering-and-barriers.md` and the first part of day 1 on choosing a primitive.
+
+## 7:00–7:45 — C rules you can be asked to write
+
+Pointer to pointer. `void *` for a byte walk, then cast to `unsigned char *` before you increment. Pointer to an array versus array of pointers. Undefined behavior: signed overflow, use after free, strict aliasing, unsequenced modification. `memcpy` for non-overlapping copies. `memmove` if the ranges overlap. Always check `malloc`. Shallow copy copies the pointer. Deep copy allocates a new object.
+
+`03-c-toolchain-and-startup/sections/day-004-qualifiers-atomics-and-undefined-behavior.md`.
+
+## 7:45–8:25 — networking, the IBM scope
+
+TCP is a reliable byte stream. UDP is datagrams. The handshake is SYN, SYN-ACK, ACK. Close is FIN in each direction. DNS is a name lookup, usually UDP 53, then TCP to the address. HTTP is the application text. HTTPS is HTTP over TLS. ARP maps an IPv4 address to a MAC on the local link. A route is the next hop. On a host you use `ip addr`, `ip route`, `ss`, `ping`, and `dig` or `getent`. One real IBM incident if you remember it: symptom, what you checked, cause. If you do not remember one, say you helped the networking team with connectivity and do not invent a packet trace.
+
+## 8:25–9:10 — job-description extras, then stop
+
+Only if the posting lists them. Otherwise skip this block and add the time to the page-fault redraw.
+
+- Android: apps above a runtime, HAL as the vendor boundary, Binder as the IPC. ART is the runtime. Dalvik was the old one. JIT compiles at run time. AOT compiles before. You have not worked on Android.
+- Compiler: preprocessor, compiler, assembler, linker. Static linking copies the library into the binary. Dynamic linking loads it at start. GCC and Clang are front ends. LLVM is Clang’s backend infrastructure. You can read a command line. You do not claim compiler work.
+- Container versus VM: namespaces and cgroups isolate a process on the host kernel. A VM has its own kernel, which is what KVM runs. You know the difference from KVM. You do not need Docker internals.
+
+## 9:10–10:00 — C: request queue
+
+Singly linked list: insert, delete, search, display, reverse in place, free, empty-queue behavior. No recursion on reverse. `-Wall -Wextra`. This is the interview list question. `os-interview/c/01-list.c` already has tests if you want them.
+
+Redraw the four-level walk once before you stop.
+
+---
+
+# Day 7 — Tuesday 8 December — mock
+
+Goal: interruption. No new subsystem. Do not open a debugging-tool list or an Android page.
+
+## 6:30–7:10 — intro and resume, the real lines only
+
+Two minutes, not a speech. February 2024, trees 5.10–6.8, SNP, P-state, IBM as production Linux, the promotion to senior in March 2026 as more of the same platform work if that is true. Most challenging issue: the launch bug. Most useful contribution: the one you can walk to a file. If you cannot walk to a file, pick the bug whose evidence you can still describe.
+
+Resume lines you must answer: kernel versions and distros, OLK-6.6 SNP, guest_memfd, GHCB, RMP, the EDK2 launch bug, P-state, OpenBMC, perf/IBS, EDAC, resctrl, five-level paging, TSA as a speculative-buffer flush you carried, LKP / Avocado / ELVES as the validation you ran.
+
+## 7:10–8:00 — three stories, timed
+
+P-state, five minutes. SNP port, five minutes. Launch bug, three minutes. One OpenBMC boot, two minutes. Notes closed. Write down only the sentence that went vague.
+
+## 7:00–8:15 — technical mock
+
+Eight questions, not eighty. Two or three sentences, then a follow-up.
+
+1. Process versus thread, and what a context switch saves.
+2. Walk `read` from the instruction to the copy.
+3. Spinlock versus mutex, including the hard-IRQ case.
+4. Walk a page fault, then say what LA57 changes.
+5. `kmalloc` versus `vmalloc`, and `GFP_ATOMIC`.
+6. What you changed on the P-state path.
+7. RMP, `guest_memfd`, and why the host cannot read private memory.
+8. The launch bug: how you knew it was firmware.
+
+## 8:15–8:30 — break
+
+## 8:30–9:30 — C mock
+
+One problem, 45 minutes, no hints: the list reverse or the bounded buffer with a mutex and two condition variables. The waiter rechecks the predicate in a `while`. Compile with warnings. Then explain every line. If it compiles and you cannot explain a line, that is the failure.
+
+## 9:30–10:00 — repair one miss, then one question for them
+
+Re-speak the single answer that was vague. Prepare one question for Kumar that is about the team’s kernel work, not about leave or tools. For example: which subsystems the OS group owns, and how platform work lands in the upstream tree versus a product tree.
+
+## Wednesday 9 December
+
+If the slot is in the morning, do the revision Tuesday night and do not study on Wednesday morning.
+
+Otherwise: three hours before, redraw the page fault and the context switch. Two hours before, P-state and the SNP launch. Ninety minutes before, the intro once. One hour before, stop. One card: the firmware fact, and the P-state file or function if you have it.
+
+---
+
+# Stories
+
+## SNP on openEuler 6.6
+
+Upstream split confidential memory into shared and private. Private pages live in `guest_memfd`. KVM memory attributes mark a guest physical range. On AMD, private updates the RMP. The GHCB is the shared `VMGEXIT` page. OLK-6.6 already had live migration and Hygon CSV. You brought the upstream path across and kept those working.
+
+## Launch failure
+
+Launch ioctls succeeded. RMP entries were present. The guest’s first fetches did not match the OVMF map of the CPUID page, the secrets page, and the measured regions. The fix aligned that layout. Attestation confirmed it.
+
+## P-state
+
+`schedutil` chooses a target. `amd-pstate` writes the CPPC desired register from `_CPC`. The processor picks the frequency. You read the feedback counter or aperf/mperf. Intel’s corresponding register is `IA32_HWP_REQUEST`. You integrated this on EPYC distro trees. You did not design CPPC.
