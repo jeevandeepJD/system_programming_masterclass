@@ -17,10 +17,10 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 ## Resume point
 
 - **Day:** 1 — Wednesday 2 December — OS fundamentals
-- **Now:** Office gap 2 paused at `task_struct`. Before continuing, the learner requested an in-depth prerequisite on the C memory model: addresses, pointer types, multiple indirection, ownership, and dynamic allocation.
+- **Now:** Theory first. At 7:50 pm the learner moved every remaining Day 1 coding task to the end of the night.
 - **Pointer quiz (live MCQ, 10 questions):** 10/10. Covered `**` types, writing through `*pp`, pass-by-value pointers, dangling aliases, freeing 2D allocations, the `realloc` leak, `n*n` overflow, linked-list delete via `**pp`, `int[3][4]` versus `int **`, and the `CLONE_VM` shared `mm` with refcount.
-- **5:44 pm:** office over. Task 2 and `d1` not started; both move to 7:00 pm.
-- **Next:** `03-clone-sharing.c` Task 2 (`clone(CLONE_VM)`) and the 60-second explain-back. After that, do `c/hr/d1-min-time.c` and the 7:00 pm blocks. Fold the short syscall checks into tonight's notes-closed revision.
+- **5:44 pm:** office over. Task 1 (`fork`) is done. Task 2 and `d1` were not started.
+- **Next:** fork / exec / wait / zombie / context switch, then scheduling, synchronization, and IPC. Coding last: `clone(CLONE_VM)`, `d1-min-time.c`, and one FCFS or round-robin scheduler. Notes-closed revision, including the deferred syscall checks, sits between the theory and the coding.
 
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
 
@@ -29,13 +29,13 @@ Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (
 | Block | Status | Evidence / note |
 |---|---|---|
 | Office gap 1 — OS architecture | done | 2 Dec: lesson re-delivered. Model answer for the three entries and `buf` given. Extra covered: boot chain (UEFI → NVRAM boot entries → shim → GRUB → kernel → PID 1), Secure Boot versus measured boot, MOK and lockdown, `ExitBootServices` and what survives, BSP (bootstrap processor, INIT-SIPI-SIPI, SNP `AP_CREATE`; also board support package), ACPI tables (RSDP, MADT, MCFG, DSDT, `_CPC`) kept live by the kernel, the e820 memory map, DRAM training before the kernel. The learner’s own boot explanation was right in direction; it needed precision on firmware versus bootloader and on what is handed over. Also covered: a `read()` trace to virtio-blk (`trace/`), how binary hardware grew into an OS, and why memory stores software while the CPU actively fetches, decodes, executes, and transforms state. Short explain-back and hardware-control checks move to tonight's revision. |
-| Office gap 2 — process and thread | taught | Pointer prerequisite done (quiz 10/10). Clone flags table covered (`mm`, `files`, `fs`, `sighand`, `signal`, `cred`: share+refcount vs copy). Learner wrote `c/03-clone-sharing.c` Task 1 (`fork`: parent sees counter 0 → `mm` copied, COW). Also covered: what `mm_struct` is, process in RAM vs CPU, PID allocation (`alloc_pid`), kernel built by a compiler, ELF binaries, `bzImage`. Pending: Task 2 `clone(CLONE_VM)`, then 60-second explain-back. |
-| Office gap 3 — `d1-min-time.c` | todo | `./run.sh d1`, 7 tests |
-| 7:00 pm — fork, exec, wait, zombie, context switch | todo | |
-| 7:40 pm — scheduling, names only | todo | |
-| 8:10 pm — synchronization | todo | |
-| 8:50 pm — IPC | todo | |
-| 9:10 pm — C: one scheduler, then revision | todo | |
+| Office gap 2 — process and thread | taught | Pointer prerequisite done (quiz 10/10). Clone flags table covered (`mm`, `files`, `fs`, `sighand`, `signal`, `cred`: share+refcount vs copy). Learner wrote `c/03-clone-sharing.c` Task 1 (`fork`: parent sees counter 0 → `mm` copied, COW). Also covered: what `mm_struct` is, process in RAM vs CPU, PID allocation (`alloc_pid`), kernel built by a compiler, ELF binaries, `bzImage`. Task 2 coding moved to the end of the night. |
+| 7:50 pm — fork, exec, wait, zombie, context switch | todo | Theory. Started after the reorder. |
+| 8:15 pm — scheduling, names only | todo | |
+| 8:35 pm — synchronization | todo | |
+| 8:55 pm — IPC | todo | |
+| 9:15 pm — notes-closed revision | todo | Include the deferred syscall and hardware-control checks. |
+| End — coding | todo | `clone(CLONE_VM)` Task 2, then `d1-min-time.c` (`./run.sh d1`, 7 tests), then one FCFS or round-robin scheduler. |
 
 ## Day 2 — Thu 3 Dec
 
