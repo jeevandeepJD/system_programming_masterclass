@@ -17,10 +17,10 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 ## Resume point
 
 - **Day:** 1 — Wednesday 2 December — OS fundamentals
-- **Now:** Theory first. At 7:50 pm the learner moved every remaining Day 1 coding task to the end of the night.
+- **Now:** Scheduling names just covered. Next up is synchronization.
 - **Pointer quiz (live MCQ, 10 questions):** 10/10. Covered `**` types, writing through `*pp`, pass-by-value pointers, dangling aliases, freeing 2D allocations, the `realloc` leak, `n*n` overflow, linked-list delete via `**pp`, `int[3][4]` versus `int **`, and the `CLONE_VM` shared `mm` with refcount.
 - **5:44 pm:** office over. Task 1 (`fork`) is done. Task 2 and `d1` were not started.
-- **Next:** fork / exec / wait / zombie / context switch, then scheduling, synchronization, and IPC. Coding last: `clone(CLONE_VM)`, `d1-min-time.c`, and one FCFS or round-robin scheduler. Notes-closed revision, including the deferred syscall checks, sits between the theory and the coding.
+- **Next:** synchronization, then IPC, then notes-closed revision. Coding last: `clone(CLONE_VM)`, `d1-min-time.c`, and one FCFS or round-robin scheduler.
 
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
 
@@ -30,8 +30,8 @@ Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (
 |---|---|---|
 | Office gap 1 — OS architecture | done | 2 Dec: lesson re-delivered. Model answer for the three entries and `buf` given. Extra covered: boot chain (UEFI → NVRAM boot entries → shim → GRUB → kernel → PID 1), Secure Boot versus measured boot, MOK and lockdown, `ExitBootServices` and what survives, BSP (bootstrap processor, INIT-SIPI-SIPI, SNP `AP_CREATE`; also board support package), ACPI tables (RSDP, MADT, MCFG, DSDT, `_CPC`) kept live by the kernel, the e820 memory map, DRAM training before the kernel. The learner’s own boot explanation was right in direction; it needed precision on firmware versus bootloader and on what is handed over. Also covered: a `read()` trace to virtio-blk (`trace/`), how binary hardware grew into an OS, and why memory stores software while the CPU actively fetches, decodes, executes, and transforms state. Short explain-back and hardware-control checks move to tonight's revision. |
 | Office gap 2 — process and thread | taught | Pointer prerequisite done (quiz 10/10). Clone flags table covered (`mm`, `files`, `fs`, `sighand`, `signal`, `cred`: share+refcount vs copy). Learner wrote `c/03-clone-sharing.c` Task 1 (`fork`: parent sees counter 0 → `mm` copied, COW). Also covered: what `mm_struct` is, process in RAM vs CPU, PID allocation (`alloc_pid`), kernel built by a compiler, ELF binaries, `bzImage`. Task 2 coding moved to the end of the night. |
-| 7:50 pm — fork, exec, wait, zombie, context switch | todo | Theory. Started after the reorder. |
-| 8:15 pm — scheduling, names only | todo | |
+| 7:50 pm — fork, exec, wait, zombie, context switch | taught | Covered at 7:53 pm. Explain-back skipped; learner moved to scheduling. |
+| 8:15 pm — scheduling, names only | taught | Names and one flaw each. No formulas. Linux is preemptive; the policy to name is a fair run queue, not SJF. |
 | 8:35 pm — synchronization | todo | |
 | 8:55 pm — IPC | todo | |
 | 9:15 pm — notes-closed revision | todo | Include the deferred syscall and hardware-control checks. |
