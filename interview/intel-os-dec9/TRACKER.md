@@ -19,6 +19,7 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 - **Day:** 1 — Wednesday 2 December — OS fundamentals
 - **Now:** Office gap 2 paused at `task_struct`. Before continuing, the learner requested an in-depth prerequisite on the C memory model: addresses, pointer types, multiple indirection, ownership, and dynamic allocation.
 - **Pointer quiz (live MCQ, 10 questions):** 10/10. Covered `**` types, writing through `*pp`, pass-by-value pointers, dangling aliases, freeing 2D allocations, the `realloc` leak, `n*n` overflow, linked-list delete via `**pp`, `int[3][4]` versus `int **`, and the `CLONE_VM` shared `mm` with refcount.
+- **5:44 pm:** office over. Task 2 and `d1` not started; both move to 7:00 pm.
 - **Next:** `03-clone-sharing.c` Task 2 (`clone(CLONE_VM)`) and the 60-second explain-back. After that, do `c/hr/d1-min-time.c` and the 7:00 pm blocks. Fold the short syscall checks into tonight's notes-closed revision.
 
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
