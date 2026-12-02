@@ -1,0 +1,45 @@
+Attached 8 probes
+read 4096 bytes, first byte 0x15
+### 1. ENTER  ksys_read(fd=3, count=4096) on CPU 1
+        ksys_read+5
+        do_syscall_64+226
+        entry_SYSCALL_64_after_hwframe+118
+### 4. SLEEP  task gives up the CPU until the data arrives
+        io_schedule+5
+        bit_wait_io+17
+        __wait_on_bit+146
+        out_of_line_wait_on_bit+151
+        read_extent_buffer_pages+71
+        btrfs_read_extent_buffer+105
+### 2. SUBMIT  virtio_queue_rq (block layer -> virtio-blk driver), task=kworker/1:1H
+        virtio_queue_rq+5
+        blk_mq_dispatch_rq_list+577
+        __blk_mq_sched_dispatch_requests+243
+        blk_mq_sched_dispatch_requests+45
+        blk_mq_run_work_fn+107
+        process_one_work+414
+        worker_thread+422
+        kthread+228
+        ret_from_fork+417
+        ret_from_fork_asm+26
+### 3. DOORBELL  vp_notify: MMIO write telling the device 'new request'
+        vp_notify+5
+        virtqueue_notify+31
+        virtio_queue_rq+281
+        blk_mq_dispatch_rq_list+577
+        __blk_mq_sched_dispatch_requests+243
+### 5. INTERRUPT  MSI-X irq 41 on CPU 1 (was running: swapper/1)
+        vring_interrupt+5
+        __handle_irq_event_percpu+105
+        handle_irq_event+56
+        handle_edge_irq+200
+        __common_interrupt+76
+        common_interrupt+128
+        asm_common_interrupt+38
+        pv_native_safe_halt+15
+        default_idle+9
+        default_idle_call+46
+        cpuidle_idle_call+360
+        do_idle+154
+### 6. COPY DONE  filemap_read copied 4096 bytes from the page cache into buf (copy_to_user path is inlined here)
+### 7. RETURN  ksys_read = 4096

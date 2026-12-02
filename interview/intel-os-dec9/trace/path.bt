@@ -1,0 +1,8 @@
+kprobe:ksys_read /comm == "readdemo" && arg2 == 4096/ { @in = 1; printf("\n### 1. ENTER  ksys_read(fd=%d, count=%d) on CPU %d\n%s", arg0, arg2, cpu, kstack(4)); }
+kprobe:virtio_queue_rq /@in && @q < 1/ { @q++; printf("\n### 2. SUBMIT  virtio_queue_rq (block layer -> virtio-blk driver), task=%s\n%s", comm, kstack(26)); }
+kprobe:vp_notify /@in && @d < 1/ { @d++; printf("\n### 3. DOORBELL  vp_notify: MMIO write telling the device 'new request'\n%s", kstack(5)); }
+kprobe:io_schedule /@in && comm == "readdemo" && @s < 1/ { @s++; printf("\n### 4. SLEEP  task gives up the CPU until the data arrives\n%s", kstack(6)); }
+kprobe:vring_interrupt /@in && arg0 == 41 && @i < 1/ { @i++; printf("\n### 5. INTERRUPT  MSI-X irq %d on CPU %d (was running: %s)\n%s", arg0, cpu, comm, kstack(12)); }
+kretprobe:filemap_read /@in && comm == "readdemo" && @c < 1/ { @c++; printf("\n### 6. COPY DONE  filemap_read copied %d bytes from the page cache into buf (copy_to_user path is inlined here)\n", retval); }
+kretprobe:ksys_read /comm == "readdemo" && @in/ { printf("\n### 7. RETURN  ksys_read = %d\n", retval); @in = 0; }
+END { clear(@in); clear(@q); clear(@d); clear(@s); clear(@i); clear(@c); }

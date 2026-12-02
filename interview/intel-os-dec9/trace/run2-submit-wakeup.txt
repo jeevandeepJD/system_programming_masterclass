@@ -1,0 +1,53 @@
+Attached 8 probes
+read 4096 bytes, first byte 0x15
+### SUBMIT from our task (bio #1)
+        submit_bio+5
+        btrfs_submit_chunk+482
+        btrfs_submit_bbio+26
+        read_extent_buffer_pages_nowait+492
+        read_extent_buffer_pages+19
+        btrfs_read_extent_buffer+105
+        read_block_for_search+513
+        btrfs_search_slot+926
+        btrfs_lookup_csum+110
+        search_csum_tree+253
+        btrfs_lookup_bio_sums+410
+        btrfs_submit_chunk+412
+        btrfs_submit_bbio+26
+        submit_one_bio+84
+        btrfs_readahead+402
+        read_pages+169
+        page_cache_ra_order+562
+        filemap_get_pages+319
+        filemap_read+297
+        vfs_read+845
+        ksys_read+123
+        do_syscall_64+226
+        entry_SYSCALL_64_after_hwframe+118
+### WAKE-UP of readdemo, running on CPU 80 in context of kworker/u561:0
+        try_to_wake_up+5
+        wake_bit_function+54
+        __wake_up_common+138
+        wake_up_bit+148
+        free_extent_buffer_clear_reading+151
+        end_bbio_meta_read+73
+        process_one_work+414
+        worker_thread+422
+        kthread+228
+        ret_from_fork+417
+        ret_from_fork_asm+26
+### SUBMIT from our task (bio #2)
+        submit_bio+5
+        btrfs_submit_chunk+482
+        btrfs_submit_bbio+26
+        submit_one_bio+84
+        btrfs_readahead+402
+        read_pages+169
+        page_cache_ra_order+562
+        filemap_get_pages+319
+        filemap_read+297
+        vfs_read+845
+        ksys_read+123
+        do_syscall_64+226
+        entry_SYSCALL_64_after_hwframe+118
+### TOTALS during this one read(): bios submitted by our task=2, virtio requests=1, disk interrupts=0, times we slept=2

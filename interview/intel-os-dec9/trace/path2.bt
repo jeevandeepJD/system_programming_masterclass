@@ -1,0 +1,8 @@
+kprobe:ksys_read /comm == "readdemo" && arg2 == 4096/ { @in = 1; }
+kprobe:submit_bio /@in && comm == "readdemo"/ { @b++; if (@shown < 2) { @shown++; printf("\n### SUBMIT from our task (bio #%d)\n%s", @b, kstack(30)); } }
+kprobe:virtio_queue_rq /@in/ { @reqs++; }
+kprobe:vring_interrupt /@in && arg0 == 41/ { @irqs++; }
+kprobe:io_schedule /@in && comm == "readdemo"/ { @sleeps++; }
+kprobe:try_to_wake_up /@in && ((struct task_struct *)arg0)->comm == "readdemo" && @w < 1/ { @w++; printf("\n### WAKE-UP of readdemo, running on CPU %d in context of %s\n%s", cpu, comm, kstack(24)); }
+kretprobe:ksys_read /comm == "readdemo" && @in/ { @in = 0; printf("\n### TOTALS during this one read(): bios submitted by our task=%d, virtio requests=%d, disk interrupts=%d, times we slept=%d\n", @b, @reqs, @irqs, @sleeps); }
+END { clear(@in); clear(@b); clear(@shown); clear(@reqs); clear(@irqs); clear(@sleeps); clear(@w); }

@@ -17,7 +17,7 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 ## Resume point
 
 - **Day:** 1 — Wednesday 2 December — OS fundamentals
-- **Now:** Office gap 1 (OS architecture). Lesson re-delivered, plus the boot chain. The model answer has been given. Still pending: say the thirty-second version once without notes.
+- **Now:** Office gap 1 (OS architecture). Lesson re-delivered, plus the boot chain. The model answer has been given. A top-down `read()` trace to the hardware was run on the dev VM (`trace/`), because the learner felt a gap between the CPU and the OS. Still pending: say the thirty-second version once without notes, and the five gap-check questions (who stops `cli`, same virtual address in two processes, `while(1)`, how a fault finds its handler, the last step before PID 1).
 - **Next:** Office gap 2 (process and thread), then `c/hr/d1-min-time.c`, then the 7:00 pm blocks.
 
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
