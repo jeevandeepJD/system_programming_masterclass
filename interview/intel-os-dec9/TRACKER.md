@@ -17,7 +17,7 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 ## Resume point
 
 - **Day:** 1 — Wednesday 2 December — OS fundamentals
-- **Now:** Office gap 1 (OS architecture). The lesson has been delivered. The explain-back is pending: three ways into the kernel, and what the kernel does with a pointer argument.
+- **Now:** Office gap 1 (OS architecture). Lesson re-delivered, plus the boot chain. The model answer has been given. Still pending: say the thirty-second version once without notes.
 - **Next:** Office gap 2 (process and thread), then `c/hr/d1-min-time.c`, then the 7:00 pm blocks.
 
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
@@ -26,7 +26,7 @@ Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (
 
 | Block | Status | Evidence / note |
 |---|---|---|
-| Office gap 1 — OS architecture | taught | Lesson given 2 Dec. Seven check questions are open. |
+| Office gap 1 — OS architecture | taught | 2 Dec: lesson re-delivered. Model answer for the three entries and `buf` given. Explain-back without notes is pending. Extra covered: boot chain (UEFI → NVRAM boot entries → shim → GRUB → kernel → PID 1), Secure Boot versus measured boot, MOK and lockdown, `ExitBootServices` and what survives, BSP (bootstrap processor, INIT-SIPI-SIPI, SNP `AP_CREATE`; also board support package), ACPI tables (RSDP, MADT, MCFG, DSDT, `_CPC`) kept live by the kernel, the e820 memory map, DRAM training before the kernel. The learner’s own boot explanation was right in direction; it needed precision on firmware versus bootloader and on what is handed over. |
 | Office gap 2 — process and thread | todo | |
 | Office gap 3 — `d1-min-time.c` | todo | `./run.sh d1`, 7 tests |
 | 7:00 pm — fork, exec, wait, zombie, context switch | todo | |
