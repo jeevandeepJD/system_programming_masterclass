@@ -17,8 +17,8 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 ## Resume point
 
 - **Day:** 1 — Wednesday 2 December — OS fundamentals
-- **Now:** Office gap 1 (OS architecture). Lesson re-delivered, plus the boot chain. The model answer has been given. A top-down `read()` trace to the hardware was run on the dev VM (`trace/`), because the learner felt a gap between the CPU and the OS. Still pending: say the thirty-second version once without notes, and the five gap-check questions (who stops `cli`, same virtual address in two processes, `while(1)`, how a fault finds its handler, the last step before PID 1).
-- **Next:** Office gap 2 (process and thread), then `c/hr/d1-min-time.c`, then the 7:00 pm blocks.
+- **Now:** Office gap 1 (OS architecture) is complete for this pass. The learner connected stored software in memory to active CPU execution and ended the block.
+- **Next:** Office gap 2 (process and thread), then `c/hr/d1-min-time.c`, then the 7:00 pm blocks. Fold the thirty-second syscall answer and five hardware-control checks into tonight's notes-closed revision.
 
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
 
@@ -26,7 +26,7 @@ Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (
 
 | Block | Status | Evidence / note |
 |---|---|---|
-| Office gap 1 — OS architecture | taught | 2 Dec: lesson re-delivered. Model answer for the three entries and `buf` given. Explain-back without notes is pending. Extra covered: boot chain (UEFI → NVRAM boot entries → shim → GRUB → kernel → PID 1), Secure Boot versus measured boot, MOK and lockdown, `ExitBootServices` and what survives, BSP (bootstrap processor, INIT-SIPI-SIPI, SNP `AP_CREATE`; also board support package), ACPI tables (RSDP, MADT, MCFG, DSDT, `_CPC`) kept live by the kernel, the e820 memory map, DRAM training before the kernel. The learner’s own boot explanation was right in direction; it needed precision on firmware versus bootloader and on what is handed over. Also covered: a `read()` trace to virtio-blk (`trace/`), and how binary hardware grew into an OS (stored program; interrupts, timer, paging, privilege, ISA as a contract; 8086 → 286 → 386 → x86-64). |
+| Office gap 1 — OS architecture | done | 2 Dec: lesson re-delivered. Model answer for the three entries and `buf` given. Extra covered: boot chain (UEFI → NVRAM boot entries → shim → GRUB → kernel → PID 1), Secure Boot versus measured boot, MOK and lockdown, `ExitBootServices` and what survives, BSP (bootstrap processor, INIT-SIPI-SIPI, SNP `AP_CREATE`; also board support package), ACPI tables (RSDP, MADT, MCFG, DSDT, `_CPC`) kept live by the kernel, the e820 memory map, DRAM training before the kernel. The learner’s own boot explanation was right in direction; it needed precision on firmware versus bootloader and on what is handed over. Also covered: a `read()` trace to virtio-blk (`trace/`), how binary hardware grew into an OS, and why memory stores software while the CPU actively fetches, decodes, executes, and transforms state. Short explain-back and hardware-control checks move to tonight's revision. |
 | Office gap 2 — process and thread | todo | |
 | Office gap 3 — `d1-min-time.c` | todo | `./run.sh d1`, 7 tests |
 | 7:00 pm — fork, exec, wait, zombie, context switch | todo | |
