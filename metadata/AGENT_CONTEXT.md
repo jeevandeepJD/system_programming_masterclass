@@ -102,6 +102,9 @@ For each curriculum week/module:
 
 ## Teaching and writing style
 
+**Default tone (strict):** `.cursor/rules/kaiwan-teaching-tone.mdc` — Kaiwan
+Billimoria's hands-on mentor style. It overrides anything below that conflicts.
+
 - Teach from first principles: WHY before HOW.
 - Write like a knowledgeable systems mentor at a whiteboard.
 - Keep notes natural, conversational, varied, and easy to read.
@@ -312,6 +315,13 @@ terminal work, or another suitable format; interactivity is optional.
 
 The user requested natural, engaging, easy-to-understand notes rather than
 monotonic or bland textbook prose.
+
+### 2026-12-03 — Kaiwan tone as the default
+
+The user liked a synchronization lesson written in Kaiwan Billimoria's style
+(puzzle first, "try it" on the VM, `<< asides >>`, **Moral:**, "your turn")
+and asked to make it the strict default for all masterclass teaching. See
+`.cursor/rules/kaiwan-teaching-tone.mdc`.
 
 ### 2026-09-16 — Personal GitHub backup
 
