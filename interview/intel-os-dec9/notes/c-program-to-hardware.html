@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C program to hardware</title><style>
+:root{--foreground:#1f2328;--muted:#eef2f7;--muted-foreground:#59636e;--border:#d0d7de;--card:#fff;--font-mono:"DejaVu Sans Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--foreground:#e6edf3;--muted:#262c36;--muted-foreground:#9198a1;--border:#3d444d;--card:#161b22}body{background:#0d1117}}
+body{font-family:"DejaVu Sans",system-ui,sans-serif;font-size:14px;color:var(--foreground);max-width:980px;margin:24px auto;padding:0 16px;line-height:1.45}
+.vis-section-stack{display:grid;gap:20px}.vis-column{display:grid;gap:10px}.vis-row{display:flex;gap:8px;flex-wrap:wrap}
+.vis-chart-meta h3{margin:0;font-size:17px;font-weight:500}.vis-chart-meta span{color:var(--muted-foreground)}
+.vis-card{border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--card)}
+.vis-badge{font-size:12px;border:1px solid var(--foreground);border-radius:999px;padding:0 8px}
+.vis-text-muted{color:var(--muted-foreground)}
+.vis-btn{font:inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--foreground);cursor:pointer}
+.vis-btn-primary{background:var(--foreground);color:var(--card);border-color:var(--foreground)}.vis-btn:disabled{opacity:.45;cursor:default}
+.vis-code-block{margin:0;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--card);font-family:var(--font-mono);font-size:13px}
+.vis-code-block figcaption{color:var(--muted-foreground);margin-bottom:6px}
+.vis-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head><body><div id="tv" class="vis-section-stack">
+<style>
+#tv .tv-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px; align-items: start; }
+@media (max-width: 600px) { #tv .tv-stage { grid-template-columns: minmax(0, 1fr); } }
+#tv pre.tv-code { margin: 0; overflow-x: auto; }
+#tv .tv-line { display: block; padding: 0 6px; border-radius: 4px; white-space: pre; }
+#tv .tv-line.tv-cur { background: var(--muted); outline: 1px solid var(--foreground); }
+#tv .tv-layers { display: grid; gap: 12px; }
+#tv .tv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#tv .tv-user { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 420px) { #tv .tv-user { grid-template-columns: minmax(0, 1fr); } }
+#tv ul.tv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#tv ul.tv-list li { font-family: var(--font-mono, monospace); border: 1px solid var(--border); border-radius: 4px; padding: 3px 6px; overflow-wrap: anywhere; }
+#tv ul.tv-list li.tv-new { border-color: var(--foreground); background: var(--muted); }
+#tv ul.tv-list li.tv-empty { font-family: inherit; border-style: dashed; }
+#tv .tv-sub { display: grid; gap: 4px; align-content: start; }
+</style>
+<p class="vis-sr-only">Step-by-step trace of a small C program, showing what changes in the stack, heap, data segment, kernel and hardware at each line. Addresses are illustrative.</p>
+
+<div class="vis-chart-meta">
+  <div class="vis-chart-meta-copy">
+    <h3 id="tv-title">Run it: kernel builds the process</h3>
+    <span id="tv-count">Step 1 of 11</span>
+  </div>
+</div>
+
+<div class="vis-row">
+  <button type="button" class="vis-btn" id="tv-prev">Previous step</button>
+  <button type="button" class="vis-btn vis-btn-primary" id="tv-next">Next step</button>
+</div>
+
+<div class="tv-stage">
+  <figure class="vis-code-block">
+    <figcaption>prog.c</figcaption>
+    <pre class="tv-code"><code id="tv-code"></code></pre>
+  </figure>
+
+  <div class="tv-layers">
+    <section class="vis-card" aria-label="User space">
+      <div class="vis-column">
+        <div class="tv-head"><span>User space · your process</span><span class="vis-badge" id="tv-b-user" hidden>active</span></div>
+        <div class="tv-user">
+          <div class="tv-sub"><span class="vis-text-muted">Stack ↓</span><ul class="tv-list" id="tv-stack"></ul></div>
+          <div class="tv-sub"><span class="vis-text-muted">Heap ↑</span><ul class="tv-list" id="tv-heap"></ul></div>
+          <div class="tv-sub"><span class="vis-text-muted">Data · text</span><ul class="tv-list" id="tv-data"></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vis-card" aria-label="Kernel">
+      <div class="vis-column">
+        <div class="tv-head"><span>Kernel · ring 0</span><span class="vis-badge" id="tv-b-kernel" hidden>active</span></div>
+        <ul class="tv-list" id="tv-kernel"></ul>
+      </div>
+    </section>
+
+    <section class="vis-card" aria-label="Hardware">
+      <div class="vis-column">
+        <div class="tv-head"><span>Hardware · CPU, RAM, devices</span><span class="vis-badge" id="tv-b-hw" hidden>active</span></div>
+        <ul class="tv-list" id="tv-hw"></ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  var code = [
+    "int total;              // .bss",
+    "",
+    "int square(int x) {",
+    "    int r = x * x;",
+    "    return r;",
+    "}",
+    "",
+    "int main(void) {",
+    "    int n = 3;",
+    "    int *arr = malloc(n * sizeof *arr);",
+    "    arr[0] = square(2);",
+    "    total = arr[0];",
+    "    printf(\"%d\\n\", total);",
+    "    free(arr);",
+    "    return 0;",
+    "}"
+  ];
+
+  var MAIN = "main frame: ret → libc";
+  var steps = [
+    { t: "Run it: kernel builds the process", line: -1, act: ["kernel"],
+      stack: [], heap: [], data: ["total (.bss, not in RAM yet)", ".text main, square (on disk)"],
+      kernel: ["+ fork: new task_struct", "+ execve: new mm_struct", "+ VMAs: text, data, bss, heap, stack"],
+      hw: ["RAM: no pages of prog yet", "CR3 = new page tables (empty)"], nk: [0, 1, 2], nh: [1] },
+    { t: "main starts: first stack frame", line: 7, act: ["user", "hw", "kernel"],
+      stack: [MAIN, "n = ?", "arr = ?"], heap: [], data: ["total = 0", ".text main, square"],
+      kernel: ["page fault: load text page", "page fault: stack page"],
+      hw: ["RIP = main", "RSP → main frame", "RAM: text page, stack page"], ns: [0, 1, 2], nk: [0, 1], nh: [0, 1, 2] },
+    { t: "int n = 3: CPU only, no kernel", line: 8, act: ["user", "hw"],
+      stack: [MAIN, "n = 3", "arr = ?"], heap: [], data: ["total = 0", ".text main, square"],
+      kernel: ["(not involved)"],
+      hw: ["mov $3, -0x14(%rbp)", "RIP = main+8"], ns: [1], nh: [0] },
+    { t: "malloc: libc asks kernel for heap", line: 9, act: ["user", "kernel"],
+      stack: [MAIN, "n = 3", "arr = 0x5592a0 → heap"], heap: ["chunk hdr 0x21", "[12 bytes, garbage]"], data: ["total = 0", ".text main, square"],
+      kernel: ["brk(): heap VMA grows", "no RAM given yet"],
+      hw: ["syscall: ring 3 → ring 0 → ring 3", "RAX = 0x5592a0 (return value)"], ns: [2], nhp: [0, 1], nk: [0, 1], nh: [0, 1] },
+    { t: "call square: new frame pushed", line: 3, act: ["user", "hw"],
+      stack: [MAIN, "n = 3", "arr = 0x5592a0", "square frame: ret → main", "x = 2", "r = 4"], heap: ["chunk hdr 0x21", "[12 bytes, garbage]"], data: ["total = 0", ".text main, square"],
+      kernel: ["(not involved)"],
+      hw: ["call pushes return address", "RIP = square", "RSP moved down"], ns: [3, 4, 5], nh: [0, 1, 2] },
+    { t: "return r: frame popped, r is gone", line: 4, act: ["user", "hw"],
+      stack: [MAIN, "n = 3", "arr = 0x5592a0"], heap: ["chunk hdr 0x21", "[12 bytes, garbage]"], data: ["total = 0", ".text main, square"],
+      kernel: ["(not involved)"],
+      hw: ["RAX = 4 (return value)", "ret pops return address", "RSP back up"], nh: [0, 1, 2] },
+    { t: "arr[0] = 4: first touch of heap page", line: 10, act: ["user", "kernel", "hw"],
+      stack: [MAIN, "n = 3", "arr = 0x5592a0"], heap: ["chunk hdr 0x21", "arr[0] = 4", "arr[1], arr[2] = ?"], data: ["total = 0", ".text main, square"],
+      kernel: ["page fault on heap address", "alloc physical page, map it"],
+      hw: ["MMU: no PTE → fault", "RAM: heap page now real"], nhp: [1], nk: [0, 1], nh: [0, 1] },
+    { t: "total = arr[0]: write a global", line: 11, act: ["user", "hw"],
+      stack: [MAIN, "n = 3", "arr = 0x5592a0"], heap: ["chunk hdr 0x21", "arr[0] = 4", "arr[1], arr[2] = ?"], data: ["total = 4", ".text main, square"],
+      kernel: ["(page fault if bss page untouched)"],
+      hw: ["mov (heap) → eax → (.bss)", "MMU translates both via CR3"], nd: [0], nh: [0, 1] },
+    { t: "printf: libc formats, kernel writes", line: 12, act: ["user", "kernel", "hw"],
+      stack: [MAIN, "n = 3", "arr = 0x5592a0", "printf frames (libc)"], heap: ["chunk hdr 0x21", "arr[0] = 4", "stdout buffer \"4\\n\""], data: ["total = 4", ".text main, square"],
+      kernel: ["write(1, \"4\\n\", 2)", "tty / pty driver", "copy_from_user"],
+      hw: ["syscall: ring 3 → ring 0", "device or terminal shows 4"], ns: [3], nhp: [2], nk: [0, 1, 2], nh: [0, 1] },
+    { t: "free: chunk back to bin, no syscall", line: 13, act: ["user"],
+      stack: [MAIN, "n = 3", "arr = 0x5592a0 (dangling)"], heap: ["chunk → tcache bin", "stdout buffer"], data: ["total = 4", ".text main, square"],
+      kernel: ["(not involved)"],
+      hw: ["RAM: heap page still mapped"], ns: [2], nhp: [0] },
+    { t: "return 0: kernel tears it all down", line: 14, act: ["kernel", "hw"],
+      stack: [], heap: [], data: [],
+      kernel: ["exit_group → do_exit", "mmput: mm and VMAs freed", "task_struct: zombie until wait"],
+      hw: ["RAM pages returned to kernel", "CPU runs another task"], nk: [0, 1, 2], nh: [0, 1] }
+  ];
+
+  var codeEl = document.getElementById("tv-code");
+  var lineEls = code.map(function (txt, i) {
+    var s = document.createElement("span");
+    s.className = "tv-line";
+    s.textContent = txt === "" ? " " : txt;
+    codeEl.appendChild(s);
+    return s;
+  });
+
+  function fill(id, items, fresh) {
+    var ul = document.getElementById(id);
+    while (ul.firstChild) ul.removeChild(ul.firstChild);
+    if (!items.length) {
+      var e = document.createElement("li");
+      e.className = "tv-empty vis-text-muted";
+      e.textContent = "empty";
+      ul.appendChild(e);
+      return;
+    }
+    items.forEach(function (txt, i) {
+      var li = document.createElement("li");
+      li.textContent = txt;
+      if (fresh && fresh.indexOf(i) !== -1) li.classList.add("tv-new");
+      ul.appendChild(li);
+    });
+  }
+
+  var cur = 0;
+  var title = document.getElementById("tv-title");
+  var count = document.getElementById("tv-count");
+  var prev = document.getElementById("tv-prev");
+  var next = document.getElementById("tv-next");
+  var badges = { user: document.getElementById("tv-b-user"), kernel: document.getElementById("tv-b-kernel"), hw: document.getElementById("tv-b-hw") };
+
+  function render() {
+    var s = steps[cur];
+    title.textContent = s.t;
+    count.textContent = "Step " + (cur + 1) + " of " + steps.length;
+    lineEls.forEach(function (el, i) { el.classList.toggle("tv-cur", i === s.line); });
+    fill("tv-stack", s.stack, s.ns);
+    fill("tv-heap", s.heap, s.nhp);
+    fill("tv-data", s.data, s.nd);
+    fill("tv-kernel", s.kernel, s.nk);
+    fill("tv-hw", s.hw, s.nh);
+    Object.keys(badges).forEach(function (k) { badges[k].hidden = s.act.indexOf(k) === -1; });
+    prev.disabled = cur === 0;
+    next.disabled = cur === steps.length - 1;
+  }
+
+  prev.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  next.addEventListener("click", function () { if (cur < steps.length - 1) { cur++; render(); } });
+  render();
+})();
+</script>
+</div>
+</body></html>
