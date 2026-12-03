@@ -22,6 +22,8 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 - **5:44 pm:** office over. Task 1 (`fork`) is done. Task 2 and `d1` were not started.
 - **Next:** synchronization, then IPC, then notes-closed revision. Coding last: `clone(CLONE_VM)`, `d1-min-time.c`, and one FCFS or round-robin scheduler.
 
+- **8:05 pm Day 2:** home late. Evening trimmed: `d1` 8:15, kernel memory and context 9:00, revision 9:35. Kernel tree/modules and char-driver map move to Day 3 evening.
+
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
 
 ## Day 1 — Wed 2 Dec
@@ -43,9 +45,9 @@ Replanned at 10:17 am: Day 1 evening not done (slept). `00-pointers.c` dropped (
 
 | Block | Status | Evidence / note |
 |---|---|---|
-| Office gap 1 — synchronization (from Day 1) | todo | race, mutex vs spinlock, deadlock, lock order |
-| Office gap 2 — IPC (from Day 1), then file descriptors and one syscall | todo | |
-| Office gap 3 — `c/04-fork-exec.c` (15 min) | todo | fork, execvp, waitpid, WEXITSTATUS |
+| Office gap 1 — synchronization (from Day 1) | taught | Kaiwan module 09 parts 1–2 (critical section, `i++` race, 4 sources of concurrency, deadlock/lock order, spinlock vs mutex, IRQ self-deadlock, `irqsave`). Notes: `notes/day-02-synchronization.pdf`. Pending: `race.c`, quiz answers, Part 3 (atomics, refcount, per-CPU, RCU). |
+| Office gap 2 — IPC (from Day 1), then file descriptors and one syscall | partial | IPC not done. Instead (learner-driven): C memory in depth (`notes/c-memory-in-depth.pdf`), stack/heap structure, why kmalloc over arrays, C→ELF→execve→VMAs, compiler vs libc vs syscalls, interactive traces (`notes/c-program-to-hardware.html`, `notes/how-stack-and-heap-are-created.html`, verified heap/stack 132 KB on VM), what a process is (`task_struct`/`mm_struct` fields), when created (`copy_process`), all creation doors, process vs thread, path to the CPU (run queue, EEVDF, context switch). Scheduler quiz: Q1 close (said 4, answer 3), Q2 right, Q3 blank (CR3/TLB). |
+| Office gap 3 — `c/04-fork-exec.c` (15 min) | todo | Not started; move to Saturday catch-up with `d2`. |
 | 7:00 pm — `d1-min-time.c` (from Day 1) | todo | `./run.sh d1`, 7 tests, 35 min |
 | 7:45 pm — kernel tree and modules | todo | |
 | 8:20 pm — kernel memory and context | todo | |
@@ -141,3 +143,7 @@ Fill these from commits and notes, never from memory alone. An empty line stays 
 - 2 Dec: The interviewer is most likely Kaushlendra Kumar (Intel power and performance). P-state and his tools are the priority. Error-path bugs are on Day 3.
 - 2 Dec: Learn from basics first, using upstream Linux (`~/Documents/linux`, `origin/master`) as the reference, then go into the code.
 - 2 Dec: No unrequested reviews of the resume.
+
+## Default teaching tone
+
+Kaiwan Billimoria style, strict: `.cursor/rules/kaiwan-teaching-tone.mdc`.
