@@ -18,6 +18,12 @@ ul { padding-left: 14pt; margin: 0 0 6pt; }
 code { font-family: "DejaVu Sans Mono"; font-size: 7.2pt; background: #f0f0f0; padding: 0 2pt; border-radius: 2pt; }
 blockquote { margin: 4pt 0 6pt; padding: 3pt 8pt; border-left: 2pt solid #1f4e8c; background: #f5f8fc; }
 hr { display: none; }
+h3 { color: #1f4e8c; font-size: 9.2pt; margin: 9pt 0 4pt; }
+pre { background: #f4f4f4; border-left: 2pt solid #999; padding: 4pt 6pt; margin: 4pt 0 7pt; white-space: pre-wrap; }
+pre code { background: none; padding: 0; font-size: 7pt; }
+table { border-collapse: collapse; margin: 4pt 0 8pt; width: 100%; }
+th, td { border: 0.5pt solid #bbb; padding: 2pt 4pt; text-align: left; vertical-align: top; }
+th { background: #e8eef6; }
 """)
 
 
@@ -30,10 +36,12 @@ def fix_lists(t):
     return "\n".join(out)
 
 
-def render(text, name):
+def render(text, name, out=None):
     body = markdown.markdown(fix_lists(text), extensions=["extra", "sane_lists"])
     html = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{name}</title></head><body>{body}</body></html>'
-    HTML(string=html).write_pdf(base / f"{name}.pdf" if name == "intel-os-dec9" else base / "daily" / f"{name}.pdf", stylesheets=[css])
+    if out is None:
+        out = base / f"{name}.pdf" if name == "intel-os-dec9" else base / "daily" / f"{name}.pdf"
+    HTML(string=html).write_pdf(out, stylesheets=[css])
 
 
 parts = [p for p in re.split(r"(?m)^(?=# )", md) if p.strip()]
@@ -43,4 +51,6 @@ assert len(parts) == len(names), len(parts)
 for text, name in zip(parts, names):
     render(text.strip().rstrip("-").strip() + "\n", name)
 render(md, "intel-os-dec9")
+for note in sorted((base / "notes").glob("*.md")):
+    render(note.read_text(), note.stem, note.with_suffix(".pdf"))
 print("ok")
