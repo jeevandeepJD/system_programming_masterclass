@@ -34,10 +34,29 @@
 
 long long minTime(int n, int *t, long long m)
 {
-	(void)n;
-	(void)t;
-	(void)m;
-	return 0;
+	int min_t = t[0];
+	for (int i = 1; i < n; i++)
+		if (t[i] < min_t)
+			min_t = t[i];
+
+	long long lo = 1, hi = (long long)min_t * m;
+
+	while (lo < hi) {
+		long long mid = lo + (hi - lo) / 2;
+		long long jobs = 0;
+		for (int i = 0; i < n; i++) {
+			jobs += mid / t[i];
+			if (jobs >= m)
+				break;
+		}
+
+		if (jobs >= m)
+			hi = mid;
+		else
+			lo = mid + 1;
+	}
+
+	return lo;
 }
 
 int main(void)
