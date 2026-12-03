@@ -16,7 +16,7 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 
 ## Resume point
 
-- **Day:** 1 — Wednesday 2 December — OS fundamentals
+- **Day:** 2 — Thursday 3 December (replanned; Day 1 evening carried over)
 - **Now:** Scheduling names just covered. Next up is synchronization.
 - **Pointer quiz (live MCQ, 10 questions):** 10/10. Covered `**` types, writing through `*pp`, pass-by-value pointers, dangling aliases, freeing 2D allocations, the `realloc` leak, `n*n` overflow, linked-list delete via `**pp`, `int[3][4]` versus `int **`, and the `CLONE_VM` shared `mm` with refcount.
 - **5:44 pm:** office over. Task 1 (`fork`) is done. Task 2 and `d1` were not started.
@@ -32,23 +32,26 @@ Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (
 | Office gap 2 — process and thread | taught | Pointer prerequisite done (quiz 10/10). Clone flags table covered (`mm`, `files`, `fs`, `sighand`, `signal`, `cred`: share+refcount vs copy). Learner wrote `c/03-clone-sharing.c` Task 1 (`fork`: parent sees counter 0 → `mm` copied, COW). Also covered: what `mm_struct` is, process in RAM vs CPU, PID allocation (`alloc_pid`), kernel built by a compiler, ELF binaries, `bzImage`. Task 2 coding moved to the end of the night. |
 | 7:50 pm — fork, exec, wait, zombie, context switch | taught | Covered at 7:53 pm. Explain-back skipped; learner moved to scheduling. |
 | 8:15 pm — scheduling, names only | taught | Names and one flaw each. No formulas. Linux is preemptive; the policy to name is a fair run queue, not SJF. |
-| 8:35 pm — synchronization | todo | |
-| 8:55 pm — IPC | todo | |
-| 9:15 pm — notes-closed revision | todo | Include the deferred syscall and hardware-control checks. |
-| End — coding | todo | `clone(CLONE_VM)` Task 2, then `d1-min-time.c` (`./run.sh d1`, 7 tests), then one FCFS or round-robin scheduler. |
+| 8:35 pm — synchronization | moved | Slept at 10 pm, tired after office. Moved to Day 2 office gap 1. |
+| 8:55 pm — IPC | moved | Day 2 office gap 2. |
+| 9:15 pm — notes-closed revision | moved | Day 2 9:40 pm revision. | Include the deferred syscall and hardware-control checks. |
+| End — coding | moved | `d1` to Day 2 7:00 pm; `04-fork-exec.c` to Day 2 office gap 3. | `clone(CLONE_VM)` Task 2, then `d1-min-time.c` (`./run.sh d1`, 7 tests), then one FCFS or round-robin scheduler. |
 
 ## Day 2 — Thu 3 Dec
 
+Replanned at 10:17 am: Day 1 evening not done (slept). `00-pointers.c` dropped (quiz covered it); command processor replaced by `04-fork-exec.c`; `d2` moves to the Saturday catch-up.
+
 | Block | Status | Evidence / note |
 |---|---|---|
-| Office gap 1 — C memory model, `c/00-pointers.c` without `[]` | todo | |
-| Office gap 2 — file descriptors and one syscall | todo | |
-| Office gap 3 — `d2-distinct-window.c` | todo | |
-| 7:00 pm — kernel tree and modules | todo | |
-| 7:40 pm — kernel memory and context | todo | |
-| 8:30 pm — character driver map | todo | |
-| 8:50 pm — C: command processor | todo | |
-| 9:40 pm — revision | todo | |
+| Office gap 1 — synchronization (from Day 1) | todo | race, mutex vs spinlock, deadlock, lock order |
+| Office gap 2 — IPC (from Day 1), then file descriptors and one syscall | todo | |
+| Office gap 3 — `c/04-fork-exec.c` (15 min) | todo | fork, execvp, waitpid, WEXITSTATUS |
+| 7:00 pm — `d1-min-time.c` (from Day 1) | todo | `./run.sh d1`, 7 tests, 35 min |
+| 7:45 pm — kernel tree and modules | todo | |
+| 8:20 pm — kernel memory and context | todo | |
+| 9:00 pm — character driver map | todo | |
+| 9:20 pm — revision, notes closed | todo | include Day 1 checks |
+| Saturday catch-up — `d2-distinct-window.c` | todo | |
 
 ## Day 3 — Fri 4 Dec (half day)
 
