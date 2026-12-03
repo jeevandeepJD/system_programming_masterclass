@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How stack and heap are created</title><style>
+:root{--foreground:#1f2328;--muted:#eef2f7;--muted-foreground:#59636e;--border:#d0d7de;--card:#fff;--font-mono:"DejaVu Sans Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--foreground:#e6edf3;--muted:#262c36;--muted-foreground:#9198a1;--border:#3d444d;--card:#161b22}body{background:#0d1117}}
+body{font-family:"DejaVu Sans",system-ui,sans-serif;font-size:14px;color:var(--foreground);max-width:980px;margin:24px auto;padding:0 16px;line-height:1.45}
+.vis-section-stack{display:grid;gap:20px}.vis-column{display:grid;gap:10px}.vis-row{display:flex;gap:8px;flex-wrap:wrap}
+.vis-chart-meta h3{margin:0;font-size:17px;font-weight:500}.vis-chart-meta span{color:var(--muted-foreground)}
+.vis-card{border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--card)}
+.vis-badge{font-size:12px;border:1px solid var(--foreground);border-radius:999px;padding:0 8px}
+.vis-text-muted{color:var(--muted-foreground)}
+.vis-btn{font:inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--foreground);cursor:pointer}
+.vis-btn-primary{background:var(--foreground);color:var(--card);border-color:var(--foreground)}.vis-btn:disabled{opacity:.45;cursor:default}
+.vis-code-block{margin:0;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--card);font-family:var(--font-mono);font-size:13px}
+.vis-code-block figcaption{color:var(--muted-foreground);margin-bottom:6px}
+.vis-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vis-chart-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.vis-chart-meta-copy{display:grid;gap:2px}.vis-legend{display:flex;gap:12px}.vis-legend-item{display:flex;gap:6px;align-items:center;color:var(--muted-foreground)}.vis-swatch{width:12px;height:12px;border:1px solid var(--foreground);background:var(--muted);border-radius:2px}</style></head><body><div id="sh" class="vis-section-stack">
+<style>
+#sh .sh-stage { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (max-width: 620px) { #sh .sh-stage { grid-template-columns: minmax(0, 1fr); } }
+#sh ol.sh-map { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#sh ol.sh-map li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 8px; align-items: center; border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; }
+#sh ol.sh-map li .sh-name { font-family: var(--font-mono, monospace); overflow-wrap: anywhere; }
+#sh ol.sh-map li .sh-val { overflow-wrap: anywhere; }
+#sh ol.sh-map li.sh-absent { border-style: dashed; color: var(--muted-foreground); }
+#sh ol.sh-map li.sh-fresh { border-color: var(--foreground); background: var(--muted); }
+#sh .sh-axis { display: flex; justify-content: space-between; color: var(--muted-foreground); }
+#sh .sh-fn { font-family: var(--font-mono, monospace); overflow-wrap: anywhere; }
+#sh ul.sh-facts { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+</style>
+<p class="vis-sr-only">Step-by-step view of how the Linux kernel and the loader build a process's address space, including exactly when the stack and the heap are created. Region sizes marked verified were measured on this VM; other addresses are omitted.</p>
+
+<div class="vis-chart-meta">
+  <div class="vis-chart-meta-copy">
+    <h3 id="sh-title"></h3>
+    <span id="sh-count"></span>
+  </div>
+  <div class="vis-legend">
+    <span class="vis-legend-item"><span class="vis-swatch"></span>Changed this step</span>
+  </div>
+</div>
+
+<div class="vis-row">
+  <button type="button" class="vis-btn" id="sh-prev">Previous step</button>
+  <button type="button" class="vis-btn vis-btn-primary" id="sh-next">Next step</button>
+</div>
+
+<div class="sh-stage">
+  <div class="vis-column">
+    <div class="sh-axis"><span>High addresses</span><span>Your process's address space</span></div>
+    <ol class="sh-map" id="sh-map" aria-label="Address space regions, high to low"></ol>
+    <div class="sh-axis"><span>Low addresses</span><span></span></div>
+  </div>
+  <section class="vis-card" aria-label="What runs this step">
+    <div class="vis-column">
+      <span class="vis-text-muted">Code that runs</span>
+      <span class="sh-fn" id="sh-fn"></span>
+      <span class="vis-text-muted">What it does</span>
+      <ul class="sh-facts" id="sh-facts"></ul>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var regions = [
+    ["kernel", "kernel space"],
+    ["stack", "[stack]"],
+    ["gap", "stack guard gap"],
+    ["vdso", "[vvar] [vdso]"],
+    ["libc", "libc.so.6"],
+    ["ld", "ld-linux-x86-64.so.2"],
+    ["heap", "[heap]"],
+    ["bss", ".bss"],
+    ["data", ".data"],
+    ["rodata", ".rodata"],
+    ["text", ".text"],
+    ["null", "page 0"]
+  ];
+
+  var A = "absent", P = "present";
+  var steps = [
+    { t: "fork: child gets a copy of bash's mm", fn: "kernel/fork.c · copy_process → dup_mm",
+      facts: ["New task_struct, new PID", "mm copied, pages shared copy-on-write", "Still running bash's code"],
+      reset: true,
+      r: { kernel: [P, "ring 0 only"], stack: [P, "bash's stack (COW)"], gap: [P, "bash's gap"], vdso: [P, "bash's"], libc: [P, "bash's libc"], ld: [P, "bash's ld.so"], heap: [P, "bash's heap (COW)"], bss: [P, "bash's"], data: [P, "bash's"], rodata: [P, "bash's"], text: [P, "bash's code"], null: [P, "never mapped"] } },
+    { t: "execve: a brand-new, empty mm", fn: "fs/exec.c · bprm_mm_init → mm/vma_exec.c · create_init_stack_vma",
+      facts: ["mm_alloc(): empty address space", "ONE VMA: 1 page at STACK_TOP_MAX", "vm_end = STACK_TOP_MAX", "vm_start = vm_end - PAGE_SIZE", "bash's mm untouched so far"],
+      reset: true,
+      r: { kernel: [P, "ring 0 only"], stack: [P, "temporary: 1 page"], null: [P, "never mapped"] } },
+    { t: "argv and envp strings copied in", fn: "fs/exec.c · copy_string_kernel, copy_strings",
+      facts: ["Filename, envp, argv strings", "Copied from bash's memory", "Written at the TOP of the temp page", "bprm->p tracks the top"],
+      r: { stack: [P, "temp page: strings"] } },
+    { t: "Point of no return: bash's mm dropped", fn: "fs/exec.c · begin_new_exec → exec_mmap",
+      facts: ["current->mm = the new mm", "Old mm released", "Failure after here kills the task"],
+      r: { kernel: [P, "current->mm switched"] } },
+    { t: "Layout chosen", fn: "fs/exec.c · setup_new_exec → arch_pick_mmap_layout",
+      facts: ["mmap_base picked (randomized)", "Libraries will go below it", "randomize_va_space = 2 on this VM"],
+      r: { kernel: [P, "mmap_base decided"] } },
+    { t: "Stack moved and grown: 132 KB", fn: "fs/exec.c · setup_arg_pages(randomize_stack_top(STACK_TOP))",
+      facts: ["Temp page shifted to random top", "VM_GROWSDOWN set", "stack_expand = 131072 (128 KB)", "4 KB + 128 KB = 0x21000", "Verified on this VM: 132 KB"],
+      r: { stack: [P, "132 KB, grows down"], gap: [P, "256 pages kept free"] } },
+    { t: "Program's ELF segments mapped", fn: "fs/binfmt_elf.c · elf_load() per PT_LOAD",
+      facts: ["mmap of the file, MAP_PRIVATE", ".text r-x, .rodata r--, .data rw-", "Nothing read from disk yet", ".bss: padzero + vm_brk_flags"],
+      r: { text: [P, "r-x · from file"], rodata: [P, "r-- · from file"], data: [P, "rw- · from file, private"], bss: [P, "rw- · anonymous, zero"] } },
+    { t: "Dynamic loader mapped", fn: "fs/binfmt_elf.c · load_elf_interp",
+      facts: ["PT_INTERP names the loader", "Mapped below mmap_base", "libc NOT loaded yet"],
+      r: { ld: [P, "mapped by kernel"] } },
+    { t: "vDSO mapped", fn: "fs/binfmt_elf.c · ARCH_SETUP_ADDITIONAL_PAGES",
+      facts: ["Kernel-provided code page", "gettimeofday without a syscall"],
+      r: { vdso: [P, "mapped by kernel"] } },
+    { t: "argc, argv[], envp[], auxv pushed", fn: "fs/binfmt_elf.c · create_elf_tables",
+      facts: ["Pointer arrays below the strings", "auxv: AT_ENTRY, AT_PHDR, AT_RANDOM…", "mm->start_stack = bprm->p"],
+      r: { stack: [P, "argc · argv · envp · auxv"] } },
+    { t: "Heap START chosen, size zero", fn: "fs/binfmt_elf.c · start_brk = brk = ELF_PAGEALIGN(elf_brk)",
+      facts: ["Right after .bss, page aligned", "+ random offset (arch_randomize_brk)", "start_brk == brk: zero bytes", "No [heap] VMA exists yet"],
+      r: { heap: [A, "start_brk = brk, size 0"] } },
+    { t: "Back to user space at ld.so", fn: "fs/binfmt_elf.c · START_THREAD(regs, elf_entry, bprm->p)",
+      facts: ["RIP = ld.so entry point", "RSP = address of argc", "First instruction fetch page-faults"],
+      r: { kernel: [P, "returns to ring 3"], ld: [P, "running"] } },
+    { t: "ld.so maps libc", fn: "ld.so · openat + mmap syscalls",
+      facts: ["User-space loader, not the kernel", "Reads ELF headers, mmaps segments", "Fixes up relocations"],
+      r: { libc: [P, "mapped by ld.so"] } },
+    { t: "_start → __libc_start_main → main", fn: "crt1.o _start · glibc __libc_start_main",
+      facts: ["First frames pushed on [stack]", "main called like any function", "Still no [heap]"],
+      r: { stack: [P, "frames: _start → libc → main"] } },
+    { t: "First malloc: brk creates [heap]", fn: "mm/mmap.c · SYSCALL_DEFINE1(brk) → do_brk_flags",
+      facts: ["glibc: brk(NULL) asks current end", "glibc: brk(end + 0x21000)", "Kernel creates anonymous VMA", "Verified on this VM: 132 KB", "Still no physical RAM"],
+      r: { heap: [P, "132 KB VMA, 0 RAM pages"] } },
+    { t: "First write: page fault gives RAM", fn: "arch/x86/mm/fault.c · do_user_addr_fault → handle_mm_fault",
+      facts: ["MMU: no page table entry", "Kernel allocates a zeroed page", "Fills the PTE, retries the write"],
+      r: { heap: [P, "132 KB VMA, 1 page in RAM"] } },
+    { t: "Deep calls: stack grows on fault", fn: "mm/mmap.c · expand_stack_locked",
+      facts: ["Fault just below [stack] VMA", "VMA extended downward", "Limit: ulimit -s = 8192 KB here", "Must stay clear of guard gap"],
+      r: { stack: [P, "grows down, max 8 MB"] } }
+  ];
+
+  var state = {};
+  function compute(upto) {
+    var s = {};
+    regions.forEach(function (r) { s[r[0]] = [A, "not mapped"]; });
+    for (var i = 0; i <= upto; i++) {
+      if (steps[i].reset) regions.forEach(function (r) { s[r[0]] = [A, "not mapped"]; });
+      Object.keys(steps[i].r).forEach(function (k) { s[k] = steps[i].r[k]; });
+    }
+    return s;
+  }
+
+  var map = document.getElementById("sh-map");
+  var rows = {};
+  regions.forEach(function (r) {
+    var li = document.createElement("li");
+    var n = document.createElement("span"); n.className = "sh-name"; n.textContent = r[1];
+    var v = document.createElement("span"); v.className = "sh-val";
+    li.appendChild(n); li.appendChild(v); map.appendChild(li);
+    rows[r[0]] = { li: li, v: v };
+  });
+
+  var cur = 0;
+  var title = document.getElementById("sh-title");
+  var count = document.getElementById("sh-count");
+  var fn = document.getElementById("sh-fn");
+  var facts = document.getElementById("sh-facts");
+  var prev = document.getElementById("sh-prev");
+  var next = document.getElementById("sh-next");
+
+  function render() {
+    var st = steps[cur];
+    var s = compute(cur);
+    title.textContent = st.t;
+    count.textContent = "Step " + (cur + 1) + " of " + steps.length;
+    fn.textContent = st.fn;
+    while (facts.firstChild) facts.removeChild(facts.firstChild);
+    st.facts.forEach(function (f) { var li = document.createElement("li"); li.textContent = f; facts.appendChild(li); });
+    regions.forEach(function (r) {
+      var k = r[0], row = rows[k];
+      row.v.textContent = s[k][1];
+      row.li.classList.toggle("sh-absent", s[k][0] === A);
+      row.li.classList.toggle("sh-fresh", Object.prototype.hasOwnProperty.call(st.r, k));
+    });
+    prev.disabled = cur === 0;
+    next.disabled = cur === steps.length - 1;
+  }
+
+  prev.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  next.addEventListener("click", function () { if (cur < steps.length - 1) { cur++; render(); } });
+  render();
+})();
+</script>
+</div>
+</body></html>
