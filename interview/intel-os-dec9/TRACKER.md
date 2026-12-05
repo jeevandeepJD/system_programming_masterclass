@@ -17,7 +17,7 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 ## Resume point
 
 - **Day:** three-day push — Sunday 6, Monday 7, Tuesday 8 December, 10–12 hours each, on jd-sever. Interview Wednesday 9.
-- **Now:** Saturday night is off. Sunday 8:00 starts with the context-switch recall, then P-state.
+- **Now:** Saturday 6:40–9:40 pm, three hours, P-state only. Sunday 8:00 starts at SNP. The context-switch recall moves to Sunday after SNP, 30 minutes, not a full hour.
 - **Done already:** Day 1 architecture, fork/exec/zombie/context switch (taught), scheduling names, sync parts 1–2, C memory in depth, `d1` 7/7.
 - **Next:** Sunday is recall, kernel context, P-state, SNP, sync part 3, IPC, oops. Monday is paging, then C and the driver map. Tuesday is stories and the mock.
 
