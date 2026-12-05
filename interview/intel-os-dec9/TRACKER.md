@@ -19,7 +19,7 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 - **Day:** three-day push — Sunday 6, Monday 7, Tuesday 8 December, 10–12 hours each, on jd-sever. Interview Wednesday 9.
 - **Now:** Saturday 6:45–9:45 pm is Friday's debugging theory (oops, tools, method). P-state and SEV-SNP wait until Monday on the EPYC servers.
 - **Done already:** Day 1 architecture, fork/exec/zombie/context switch (taught), scheduling names, sync parts 1–2, C memory in depth, `d1` 7/7.
-- **Next:** Sunday 12 hours covers the rest of Friday and the non-SNP Saturday work: KVM/QEMU/NPT/IOMMU, kernel tree, IPC, sync part 3, and the missed C problems. Monday is P-state plus SNP. Paging moves to Tuesday morning, then the mock.
+- **Next:** Sunday 12 hours covers the rest of Friday and the non-SNP Saturday work: KVM/QEMU/NPT/IOMMU, kernel tree, IPC, synchronization (close parts 1–2, then part 3), and the missed C problems. Monday is P-state plus SNP. Paging moves to Tuesday morning, then the mock.
 
 - **8:05 pm Day 2:** home late. Evening trimmed: `d1` 8:15, kernel memory and context 9:00, revision 9:35. Kernel tree/modules and char-driver map move to Day 3 evening. Day 3 and Saturday daytime did not happen.
 
