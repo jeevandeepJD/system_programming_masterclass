@@ -17,9 +17,9 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 ## Resume point
 
 - **Day:** three-day push — Sunday 6, Monday 7, Tuesday 8 December, 10–12 hours each, on jd-sever. Interview Wednesday 9.
-- **Now:** Saturday 6:40–9:40 pm, three hours, P-state only. Sunday 8:00 starts at SNP. The context-switch recall moves to Sunday after SNP, 30 minutes, not a full hour.
+- **Now:** Saturday 6:45–9:45 pm is Friday's debugging theory (oops, tools, method). P-state and SEV-SNP wait until Monday on the EPYC servers.
 - **Done already:** Day 1 architecture, fork/exec/zombie/context switch (taught), scheduling names, sync parts 1–2, C memory in depth, `d1` 7/7.
-- **Next:** Sunday is recall, kernel context, P-state, SNP, sync part 3, IPC, oops. Monday is paging, then C and the driver map. Tuesday is stories and the mock.
+- **Next:** Sunday 12 hours covers the rest of Friday and the non-SNP Saturday work: KVM/QEMU/NPT/IOMMU, kernel tree, IPC, sync part 3, and the missed C problems. Monday is P-state plus SNP. Paging moves to Tuesday morning, then the mock.
 
 - **8:05 pm Day 2:** home late. Evening trimmed: `d1` 8:15, kernel memory and context 9:00, revision 9:35. Kernel tree/modules and char-driver map move to Day 3 evening. Day 3 and Saturday daytime did not happen.
 
@@ -142,7 +142,7 @@ Fill these from commits and notes, never from memory alone. An empty line stays 
 - 2 Dec: The interviewer is most likely Kaushlendra Kumar (Intel power and performance). P-state and his tools are the priority. Error-path bugs are on Day 3.
 - 2 Dec: Learn from basics first, using upstream Linux (`~/Documents/linux`, `origin/master`) as the reference, then go into the code.
 - 2 Dec: No unrequested reviews of the resume.
-- 5 Dec: Office server outage ate Friday and Saturday daytime. Recovery is Sunday–Tuesday, 10–12 hours a day. RCU stays one layer deep. Android and the compiler pipeline stay inside a 45-minute cap. `d6` and `d7` run only if Tuesday's mock finishes early.
+- 5 Dec, evening: P-state and SEV-SNP stay on Monday, when the EPYC servers are available. Saturday night and Sunday cover Friday's debugging day and Saturday's non-SNP work. Paging moves from Monday to Tuesday morning.
 
 ## Default teaching tone
 
