@@ -16,13 +16,13 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 
 ## Resume point
 
-- **Day:** 2 — Thursday 3 December (replanned; Day 1 evening carried over)
-- **Now:** Scheduling names just covered. Next up is synchronization.
-- **Pointer quiz (live MCQ, 10 questions):** 10/10. Covered `**` types, writing through `*pp`, pass-by-value pointers, dangling aliases, freeing 2D allocations, the `realloc` leak, `n*n` overflow, linked-list delete via `**pp`, `int[3][4]` versus `int **`, and the `CLONE_VM` shared `mm` with refcount.
-- **5:44 pm:** office over. Task 1 (`fork`) is done. Task 2 and `d1` were not started.
-- **Next:** synchronization, then IPC, then notes-closed revision. Coding last: `clone(CLONE_VM)`, `d1-min-time.c`, and one FCFS or round-robin scheduler.
+- **Day:** recovery — Saturday 5 December evening and Sunday 6 December, on jd-sever. Friday and Saturday daytime were missed (office server outage).
+- **Now:** Kernel memory and context, then P-state. SNP is Sunday morning.
+- **Done already:** Day 1 architecture, fork/exec/zombie/context switch, scheduling names, sync parts 1–2, C memory in depth, `d1` 7/7.
+- **Left closed until Monday:** virtual memory and five-level paging. Tuesday stays the mock.
+- **Next:** one sitting on `kmalloc` / context, then CPPC and the P-state story. Sunday: SNP, the launch bug, a short oops path, then say both stories.
 
-- **8:05 pm Day 2:** home late. Evening trimmed: `d1` 8:15, kernel memory and context 9:00, revision 9:35. Kernel tree/modules and char-driver map move to Day 3 evening.
+- **8:05 pm Day 2:** home late. Evening trimmed: `d1` 8:15, kernel memory and context 9:00, revision 9:35. Kernel tree/modules and char-driver map move to Day 3 evening. Day 3 and Saturday daytime did not happen.
 
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
 
@@ -143,6 +143,7 @@ Fill these from commits and notes, never from memory alone. An empty line stays 
 - 2 Dec: The interviewer is most likely Kaushlendra Kumar (Intel power and performance). P-state and his tools are the priority. Error-path bugs are on Day 3.
 - 2 Dec: Learn from basics first, using upstream Linux (`~/Documents/linux`, `origin/master`) as the reference, then go into the code.
 - 2 Dec: No unrequested reviews of the resume.
+- 5 Dec: Office server outage ate Friday and Saturday daytime. Recovery is on jd-sever. Saturday night is kernel context plus P-state (Kumar is power and performance). Sunday is SNP, the launch bug, and a compressed oops path. Monday remains paging. Tuesday remains the mock. Coding catch-up (`04-fork-exec.c`, `d2`, `clone`, `d4`) only if those stories are spoken.
 
 ## Default teaching tone
 
