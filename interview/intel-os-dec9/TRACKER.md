@@ -16,12 +16,10 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 
 ## Resume point
 
-- **Day:** three-day push — Sunday 6, Monday 7, Tuesday 8 December, 10–12 hours each, on jd-sever. Interview Wednesday 9.
-- **Now:** Saturday 6:45–9:45 pm is Friday's debugging theory (oops, tools, method). P-state and SEV-SNP wait until Monday on the EPYC servers.
-- **Done already:** Day 1 architecture, fork/exec/zombie/context switch (taught), scheduling names, sync parts 1–2, C memory in depth, `d1` 7/7.
-- **Next:** Sunday 12 hours covers the rest of Friday and the non-SNP Saturday work: KVM/QEMU/NPT/IOMMU, kernel tree, IPC, synchronization (close parts 1–2, then part 3), and the missed C problems. Monday is P-state plus SNP. Paging moves to Tuesday morning, then the mock.
-
-- **8:05 pm Day 2:** home late. Evening trimmed: `d1` 8:15, kernel memory and context 9:00, revision 9:35. Kernel tree/modules and char-driver map move to Day 3 evening. Day 3 and Saturday daytime did not happen.
+- **Interview moved:** Friday 18 December 2026 (decided 9 Dec, 9:54 pm). Hours unchanged.
+- **State on 9 Dec:** learner reports Days 1–7 all studied, plus extra (debugging, virtualization, SNP, P-state/C-state and his tools, virtual memory, synchronization part 3, `d2`–`d7`). Not yet proven: treat every topic as `taught` until it survives a mock.
+- **This week's job:** no new material. Prove it out loud under time, log every vague answer, repair it, and keep C sharp with timed redos from a blank file.
+- **Next:** Thursday 10 Dec, office gap 1 — `d1` from a blank file, 30 minutes, no help.
 
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
 
@@ -121,6 +119,90 @@ Replanned at 10:17 am: Day 1 evening not done (slept). `00-pointers.c` dropped (
 | 8:30 pm — C mock, `d7-lru-faults.c` | todo | first open on Tuesday |
 | 9:30 pm — repair one miss, question for him | todo | |
 
+## Replan — interview Friday 18 December
+
+Rule for every block: notes closed first, speak or write the answer, then open the notes and log the gap in *Vague answers to redo*. C redos start from a blank `minTime`-style stub (delete the body), 30–35 min, `./run.sh dN`, no help until the timer ends.
+
+### Thu 10 Dec — diagnostic
+
+| Block | Status | Evidence / note |
+|---|---|---|
+| Office gap 1 — `d1` from blank, 30 min | todo | |
+| Office gap 2 — 60-second answers: process, `copy_process`, thread vs process, thread to CPU, spinlock vs mutex | todo | |
+| Office gap 3 — `d2` from blank | todo | |
+| 7:00 pm — diagnostic mock: 20 questions across all topics, 2 min each, scored | todo | Log every miss below |
+| 9:00 pm — rank the weakest 5 topics; they drive Sat–Sun repair blocks | todo | |
+
+### Fri 11 Dec — half day, his domain
+
+| Block | Status | Evidence / note |
+|---|---|---|
+| 2:30 pm — Intel power: HWP (`IA32_HWP_REQUEST`), EPP, `intel_pstate` active vs passive, `intel_idle`, C-state residency, RAPL | todo | upstream `drivers/cpufreq/intel_pstate.c`, `drivers/idle/intel_idle.c` |
+| 4:00 pm — his tools hands-on: `turbostat`, `cpupower`, `x86_energy_perf_policy`; read every column you show | todo | |
+| 5:00 pm — `d3` from blank | todo | |
+| 7:00 pm — P-state story spoken, timed 3 min, recorded | todo | |
+| 7:45 pm — upstream walk: schedutil → amd-pstate → CPPC, then the Intel HWP path | todo | |
+| 9:00 pm — repair the worst answer of the day | todo | |
+
+### Sat 12 Dec — full day, repair 1
+
+| Block | Status | Evidence / note |
+|---|---|---|
+| 9:00 am — weakest topic 1 (from Thursday ranking) | todo | |
+| 10:30 am — weakest topic 2 | todo | |
+| 12:00 pm — `d4` from blank | todo | |
+| 2:30 pm — debugging hands-on: buggy module → oops → decode with `faddr2line`/`decode_stacktrace.sh`; KASAN on a use-after-free | todo | |
+| 4:30 pm — `d5` from blank | todo | |
+| 7:00 pm — both SNP stories, timed 3 min each | todo | |
+| 8:00 pm — weakest topic 3 | todo | |
+| 9:15 pm — revision, notes closed | todo | |
+
+### Sun 13 Dec — full day, repair 2 and mock 2
+
+| Block | Status | Evidence / note |
+|---|---|---|
+| 9:00 am — memory: page walk, page fault path, `kmalloc`/`vmalloc`/GFP, contexts | todo | |
+| 10:30 am — `d6` from blank | todo | |
+| 11:30 am — synchronization part 3 recall; `c/02-bounded-buffer.c` from blank, must print `ok` | todo | |
+| 2:30 pm — weakest topics 4 and 5 | todo | |
+| 4:30 pm — `d7` from blank | todo | |
+| 7:00 pm — mock 2: 60 min, 40 technical + 20 live C | todo | |
+| 8:30 pm — repair the two worst answers | todo | |
+
+### Mon 14 Dec — his commits
+
+| Block | Status | Evidence / note |
+|---|---|---|
+| Office gap 1 — pick 5 of his upstream commits; for each: problem, fix, how you would test it | todo | |
+| Office gap 2 — two HackerRank redos, the ones that failed or ran over time | todo | |
+| Office gap 3 — resume defence: every line, "how did you prove it?" | todo | |
+| 7:00 pm — turbostat or cpupower source: one code path end to end | todo | |
+| 8:15 pm — three questions to ask him, written | todo | |
+| 9:00 pm — revision | todo | |
+
+### Tue 15 Dec — mock 3
+
+| Block | Status | Evidence / note |
+|---|---|---|
+| Office gaps — clear the *Vague answers* list | todo | |
+| 7:00 pm — mock 3: full interview shape (intro, resume, technical, C live, his questions) | todo | |
+| 8:30 pm — repair | todo | |
+
+### Wed 16 Dec — last repairs
+
+| Block | Status | Evidence / note |
+|---|---|---|
+| Office gaps — the three stories once more, timed; one fresh C problem | todo | |
+| 7:00 pm — repair anything still vague; final revision card | todo | |
+| 9:30 pm — stop | todo | |
+
+### Thu 17 Dec — light
+
+| Block | Status | Evidence / note |
+|---|---|---|
+| Evening — revision card only, 45 min; no new material; sleep by 10:30 | todo | |
+
+
 ## Facts to fill from your own work
 
 Fill these from commits and notes, never from memory alone. An empty line stays empty in the interview.
@@ -142,6 +224,7 @@ Fill these from commits and notes, never from memory alone. An empty line stays 
 - 2 Dec: The interviewer is most likely Kaushlendra Kumar (Intel power and performance). P-state and his tools are the priority. Error-path bugs are on Day 3.
 - 2 Dec: Learn from basics first, using upstream Linux (`~/Documents/linux`, `origin/master`) as the reference, then go into the code.
 - 2 Dec: No unrequested reviews of the resume.
+- 9 Dec: Interview moved to Friday 18 December. Learner reports Days 1–7 studied; the remaining 8 days are proof (mocks, timed C from blank) and repair, not new material.
 - 5 Dec, evening: P-state and SEV-SNP stay on Monday, when the EPYC servers are available. Saturday night and Sunday cover Friday's debugging day and Saturday's non-SNP work. Paging moves from Monday to Tuesday morning.
 
 ## Default teaching tone
