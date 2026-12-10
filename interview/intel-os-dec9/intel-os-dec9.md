@@ -687,7 +687,7 @@ Rehearse your intro, one kernel debugging story, and one process/memory answer. 
 
 ## After the interview — debrief
 
-Write down what IBM asked, what you could explain, and one gap to repair for Intel. Keep evening prep light. If useful, talk through a kernel stall with no oops: what evidence comes first, and when would you use ftrace, perf, or lockdep? Use your real debugging story to practise symptom → hypothesis → evidence → fix → validation.
+While it is fresh, write down the question, what you actually said or coded, and where you hesitated or went off track. Separate observed feedback from guesses about how it went. Pick the one gap most likely to transfer to Intel: concept recall, coding or edge cases, debugging evidence, or communicating under pressure. Write one specific redo for Wednesday and try it Thursday without notes, using a slightly different question. Keep Tuesday evening light.
 
 ---
 

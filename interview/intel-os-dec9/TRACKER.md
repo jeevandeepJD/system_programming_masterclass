@@ -191,7 +191,7 @@ First half: theory and closed-notes recall. Second half: practice; start with on
 |---|---|---|
 | Before interview — light recall: intro, debugging story, process/memory | todo | No new topics or timed coding |
 | 11:00 a.m. IST — IBM interview | todo | |
-| After interview — debrief and one repair for Intel | todo | Questions asked, gaps, one next step; no full evening mock |
+| After interview — debrief and choose one repair for Intel | todo | Question → what I said or wrote → where I got stuck → one Wednesday redo → Thursday retest without notes |
 
 ### Wed 16 Dec — last repairs
 
