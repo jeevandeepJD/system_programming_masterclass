@@ -1,7 +1,7 @@
-# Intel OS Development Engineer — 7-day plan
+# Intel OS Development Engineer — 15-day plan
 
-Interview: Wednesday 9 December 2026, with Kumar Kaushlendra.
-Days: Wednesday 2 December through Tuesday 8 December.
+Interview: Friday 18 December 2026, with Kumar Kaushlendra (moved from 9 December).
+Days: Wednesday 2 December through Thursday 17 December. Days 1–7 are the first pass; Days 8–15 are proof and repair.
 Progress and the resume point: `TRACKER.md` in this folder. Pull before a session, push after.
 Your hours:
 
@@ -513,11 +513,194 @@ One problem, 45 minutes, no hints: `c/hr/d7-lru-faults.c`, unopened until now. `
 
 Re-speak the single answer that was vague. Prepare one question for him that is about the team’s kernel work, not about leave or tools. For example: how new-platform power support, such as the Panther Lake and Nova Lake enablement upstream, moves from the upstream tree into the product kernels the team ships.
 
-## Wednesday 9 December
+---
 
-If the slot is in the morning, do the revision Tuesday night and do not study on Wednesday morning.
+# Day 8 — Thursday 10 December — diagnostic
+
+Days 1–7 are reported studied. This week is proof, not new reading. Every block: notes closed, answer out loud or on paper, then open the notes and log the gap in *Vague answers to redo* in `TRACKER.md`.
+
+## Office gap 1, 30 min — `d1` from blank
+
+Copy `c/hr/d1-min-time.c` to `/tmp`, delete the body of `minTime`, keep `main`. Timer on, notes closed, `./run.sh d1` must show 7/7. Before you write a line, answer three things in a comment: the starting `lo` and `hi` and why `hi` is a `long long`, what you reset on each guess, and what you return.
+
+## Office gap 2, 30 min — 60-second answers
+
+Five answers, one minute each, spoken: what a process is in the kernel (`task_struct`, `mm_struct`); what `copy_process` does, in order; thread versus process (what `CLONE_VM` shares); how a runnable thread reaches a CPU (run queue, `schedule`, `context_switch`, CR3, `switch_to`); spinlock versus mutex, and when `spin_lock_irqsave` is needed.
+
+## Office gap 3, 35 min — `d2` from blank, and daily DSA
+
+`d2` the same way as `d1`. If time is left, start `p10e1`.
+
+## 7:00–9:00 pm — diagnostic mock
+
+Twenty questions across all topics, two minutes each, scored 0, 1, or 2. Topics: process and thread, scheduling, synchronization, memory and page fault, `kmalloc` and GFP flags, debugging and oops, KVM and SNP, P-state and CPPC, C memory. Log every 0 and 1.
+
+## 9:00–10:00 pm — rank, then daily DSA
+
+Rank the five weakest topics. They drive the Saturday and Sunday repair blocks. Then the daily DSA set: `p10e1` set bits, `p10e2` balanced brackets, `p10m1` pair count, `p10m2` subarray sum equal to k. Easy 20 minutes, medium 35. Whatever is not done moves to Saturday morning.
+
+---
+
+# Day 9 — Friday 11 December — his domain
+
+## Office morning — daily DSA
+
+`p11e1` rotate (k up to 10^18), `p11e2` backspace. Medium ones in the evening.
+
+## 2:30–4:00 pm — Intel power
+
+HWP and the `IA32_HWP_REQUEST` fields (min, max, desired, EPP), EPP, `intel_pstate` active versus passive mode, `intel_idle`, C-state residency, RAPL. Source of truth: `drivers/cpufreq/intel_pstate.c`, `drivers/idle/intel_idle.c`, `drivers/powercap/intel_rapl_common.c`.
+
+## 4:00–5:00 pm — his tools, hands-on
+
+`turbostat`, `cpupower frequency-info` and `idle-info`, `x86_energy_perf_policy`. Read every column you show. If one is not available on the VM, say why: no MSR access in the guest.
+
+## 5:00–5:35 pm — `d3` from blank
+
+## 7:00–7:45 pm — P-state story
+
+Spoken, timed at three minutes, recorded. Problem, what you integrated, how you measured it, and what changed.
+
+## 7:45–9:00 pm — upstream walk
+
+`schedutil` → `amd-pstate` → CPPC, then the Intel HWP path for the same decision. One sentence on where each one writes the hardware.
+
+## 9:00–10:00 pm — daily DSA medium
+
+`p11m1` next greater element (monotonic stack), `p11m2` window maximum (deque).
+
+---
+
+# Day 10 — Saturday 12 December — repair 1
+
+## 9:00–10:30 am — weakest topic 1
+
+From Thursday's ranking. Read, close, explain, reopen, fix.
+
+## 10:30 am–12:00 pm — weakest topic 2
+
+## 12:00–12:35 pm — `d4` from blank
+
+## 2:30–4:30 pm — debugging, hands-on
+
+Write a buggy module, trigger the oops, decode it with `faddr2line` or `scripts/decode_stacktrace.sh`. Then a use-after-free under KASAN and read the report: allocation stack, free stack, access.
+
+## 4:30–5:05 pm — `d5` from blank
+
+## 5:15–7:00 pm — daily DSA
+
+`p12e1` merge sorted, `p12e2` list dedupe, `p12m1` reverse in k-groups, `p12m2` minimum rooms (interval sweep).
+
+## 7:00–8:00 pm — both SNP stories
+
+Timed, three minutes each.
+
+## 8:00–9:15 pm — weakest topic 3
+
+## 9:15–10:00 pm — revision, notes closed
+
+---
+
+# Day 11 — Sunday 13 December — repair 2 and mock 2
+
+## 9:00–10:30 am — memory
+
+Page walk, the page fault path, `kmalloc` versus `vmalloc`, GFP flags, and which contexts may sleep.
+
+## 10:30–11:05 am — `d6` from blank
+
+## 11:30 am–12:30 pm — synchronization part 3
+
+Recall first. Then `c/02-bounded-buffer.c` from blank; it must print `ok`.
+
+## 2:30–4:30 pm — weakest topics 4 and 5
+
+## 4:30–5:05 pm — `d7` from blank
+
+## 5:15–7:00 pm — daily DSA
+
+`p13e1` count of x (lower and upper bound), `p13e2` integer square root, `p13m1` top-k, `p13m2` ship capacity (binary search on the answer).
+
+## 7:00–8:00 pm — mock 2
+
+Sixty minutes: forty technical, twenty live C.
+
+## 8:30–10:00 pm — repair the two worst answers
+
+---
+
+# Day 12 — Monday 14 December — his commits
+
+## Office gap 1 — five of his upstream commits
+
+`git log --author="Kaushlendra" origin/master` in `~/Documents/linux`. For each one: the problem, the fix, and how you would test it.
+
+## Office gap 2 — two HackerRank redos
+
+The ones that failed or ran over time.
+
+## Office gap 3 — resume defence
+
+Every line, and for each the question "how did you prove it?".
+
+## 7:00–8:15 pm — one tool code path
+
+`turbostat` or `cpupower` source: one code path end to end.
+
+## 8:15–9:00 pm — three questions for him, written
+
+## 9:00–10:00 pm — daily DSA
+
+`p14e1` find the judge, `p14e2` spiral, `p14m1` build order (topological sort with a min-heap), `p14m2` grid steps (BFS). Medium ones may run into Tuesday's office gaps.
+
+---
+
+# Day 13 — Tuesday 15 December — mock 3
+
+## Office gaps — clear the *Vague answers* list, then daily DSA easy
+
+`p15e1` climb stairs, `p15e2` maximum subarray (Kadane).
+
+## 7:00–8:30 pm — mock 3
+
+The full interview shape: intro, resume, technical, live C, your questions for him.
+
+## 8:30–10:00 pm — repair, then daily DSA medium
+
+`p15m1` coin change, `p15m2` LCS.
+
+---
+
+# Day 14 — Wednesday 16 December — last repairs
+
+## Office gaps — the three stories, timed; daily DSA
+
+`p16e1` tree height, `p16e2` reverse bits, `p16m1` union-find, `p16m2` trie.
+
+## 7:00–9:30 pm — repair anything still vague
+
+Write the final revision card.
+
+## 9:30 pm — stop
+
+---
+
+# Day 15 — Thursday 17 December — light
+
+## Office gaps — daily DSA, last set
+
+`p17e1` anagram, `p17e2` majority (Boyer-Moore), `p17m1` 0/1 knapsack, `p17m2` LIS in O(n log n). Do not chase one that will not pass; move on.
+
+## Evening — revision card only
+
+Forty-five minutes, no new material. Sleep by 10:30.
+
+## Friday 18 December — interview day
+
+If the slot is in the morning, do not study that morning.
 
 Otherwise: three hours before, redraw the page fault and the context switch. Two hours before, P-state and the SNP launch. Ninety minutes before, the intro once. One hour before, stop. One card: the firmware fact, the P-state file or function if you have it, and the three `turbostat` columns (`Avg_MHz`, `Busy%`, `Bzy_MHz`).
+
 
 ---
 
