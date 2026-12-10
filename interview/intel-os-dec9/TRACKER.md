@@ -152,7 +152,7 @@ First half: theory and closed-notes recall. Second half: practice; start with on
 | 9:00 am — weakest topic 1 (from Thursday ranking) | todo | |
 | 10:30 am — weakest topic 2 | todo | |
 | 12:00 pm — `d4` from blank | todo | |
-| 2:30 pm — debugging hands-on: buggy module → oops → decode with `faddr2line`/`decode_stacktrace.sh`; KASAN on a use-after-free | todo | |
+| 2:30 pm — kernel debugging lab: capture first oops, map a frame to source, interpret a KASAN report | todo | Decoded file:line; access, allocation, and free stacks; evidence before fix |
 | 4:30 pm — `d5` from blank | todo | |
 | 7:00 pm — both SNP stories, timed 3 min each | todo | |
 | 8:00 pm — weakest topic 3 | todo | |
@@ -189,7 +189,7 @@ First half: theory and closed-notes recall. Second half: practice; start with on
 |---|---|---|
 | Optional DSA picks — `p15e1` `p15e2` `p15m1` `p15m2` (1-D DP, Kadane, coin change, LCS); easy 20 min, medium 35 min | optional | `c/hr/DAILY.md` |
 | Office gaps — clear the *Vague answers* list | todo | |
-| 7:00 pm — mock 3: full interview shape (intro, resume, technical, C live, his questions) | todo | |
+| 7:00 pm — mock 3: intro, resume, technical, live C, questions; include a kernel stall scenario and one real debugging story | todo | First evidence, tool choice and why; symptom → hypothesis → evidence → fix → validation |
 | 8:30 pm — repair | todo | |
 
 ### Wed 16 Dec — last repairs

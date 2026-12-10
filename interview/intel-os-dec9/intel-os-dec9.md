@@ -581,7 +581,7 @@ From Thursday's ranking. Read, close, explain, reopen, fix.
 
 ## 2:30–4:30 pm — debugging, hands-on
 
-Write a buggy module, trigger the oops, decode it with `faddr2line` or `scripts/decode_stacktrace.sh`. Then a use-after-free under KASAN and read the report: allocation stack, free stack, access.
+Start with a puzzle: an oops names a function and an offset. Is that where the bug started, or just where it became visible? On the VM, capture the first report with `dmesg`, distinguish oops from panic, and map a frame to source with `scripts/faddr2line` or `scripts/decode_stacktrace.sh` using matching build symbols. Then read one KASAN report: access, allocation stack, and free stack. Explain the evidence before proposing a fix.
 
 ## 4:30–5:05 pm — optional `d5` redo (swap for the daily C pick)
 
@@ -661,7 +661,7 @@ Every line, and for each the question "how did you prove it?".
 
 ## 7:00–8:30 pm — mock 3
 
-The full interview shape: intro, resume, technical, live C, your questions for him.
+The full interview shape: intro, resume, technical, live C, your questions for him. Include a closed-notes debugging scenario: the kernel stalls under load without an oops. State what evidence you would collect first and why. Explain when you would choose ftrace, perf, or lockdep; tie each choice to a hypothesis. Close with one real debugging story (such as your QEMU/KVM/EDK2 launch failure): symptom → hypothesis → evidence → fix → validation. Separate what you personally did from what the team did.
 
 ## Second half — optional DSA picks (choose one)
 
