@@ -633,9 +633,11 @@ Page walk, the page fault path, `kmalloc` versus `vmalloc`, GFP flags, and which
 
 ## 10:30–11:05 am — optional `d6` redo (swap for the daily C pick)
 
-## 11:30 am–12:30 pm — synchronization part 3
+## 11:30 am — CPUFreq module lab: build, inject, debug
 
-Recall first. Then `c/02-bounded-buffer.c` from blank; it must print `ok`.
+Build a read-only module that accepts a CPU number, acquires its policy with `cpufreq_cpu_get()`, logs the related CPU mask and min/max limits, and releases it with `cpufreq_cpu_put()`. The learner writes the logic. Compare a clean snapshot with `related_cpus` and the `scaling_{min,max}_freq` sysfs attributes.
+
+Then inject a controlled logic bug: the parameter is correct, but the lookup receives the wrong CPU. Test with two CPUs in different policies, or with a requested CPU that should have no policy. Use `dmesg` to capture the symptom and dynamic debug (`pr_debug`) to show the requested CPU and the actual lookup argument. If ftrace is available, trace `cpufreq_cpu_get()` to confirm the call path; a function trace alone does not establish its arguments. Fix the bug and rerun the same cases. A VM without any CPUFreq policies can still show the argument mismatch but cannot validate a successful snapshot.
 
 ## 2:30–4:30 pm — weakest topics 4 and 5
 

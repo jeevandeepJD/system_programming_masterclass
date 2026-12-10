@@ -167,7 +167,7 @@ First half: theory and closed-notes recall. Second half: practice; start with on
 | Optional DSA picks — `p13e1` `p13e2` `p13m1` `p13m2` (lower/upper bound, isqrt, top-k, binary search on answer); easy 20 min, medium 35 min | optional | `c/hr/DAILY.md` |
 | 9:00 am — memory: page walk, page fault path, `kmalloc`/`vmalloc`/GFP, contexts | todo | |
 | 10:30 am — `d6` from blank | todo | |
-| 11:30 am — synchronization part 3 recall; `c/02-bounded-buffer.c` from blank, must print `ok` | todo | |
+| 11:30 am — CPUFreq module lab: build a clean snapshot, inject a wrong-CPU lookup, debug and retest | todo | Record baseline, reproduction, requested vs actual lookup argument, and same tests after fix |
 | 2:30 pm — weakest topics 4 and 5 | todo | |
 | 4:30 pm — `d7` from blank | todo | |
 | 7:00 pm — mock 2: 60 min, 40 technical + 20 live C | todo | |
