@@ -549,6 +549,8 @@ Start with a puzzle: is `00100` a palindrome as a string? What about its numeric
 
 Each selected drill comes with `main`, a function signature, sample input/output, and edge tests. You write the logic. For Monday recall, explain what changes across string, integer, array, and list palindrome inputs before choosing how to implement one.
 
+Efficiency is part of every drill. Define the input size (characters, digits, elements, or nodes), state worst-case time and auxiliary space, and justify both by counting passes, buffers, and recursion frames. Mention early exits separately from the worst case. For palindrome drills, target O(n) time and O(1) extra space for strings and arrays, O(d) time and O(1) extra space without overflow for an integer with d digits, and O(n) time for lists. For lists, compare a buffer or stack with an in-place approach that restores the input. During Monday recall, compare sorting best, average, and worst cases, auxiliary space, and stability; state any assumptions behind the bounds.
+
 ## First half — C recall
 
 Arrays, bounds, function parameters, and how to represent “no result” separately from an integer value. Explain each without notes before checking.
