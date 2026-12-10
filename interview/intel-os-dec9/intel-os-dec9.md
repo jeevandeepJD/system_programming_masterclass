@@ -517,35 +517,33 @@ Re-speak the single answer that was vague. Prepare one question for him that is 
 
 # Day 8 — Thursday 10 December — diagnostic
 
-Days 1–7 are reported studied. This week is proof, not new reading. Every block: notes closed, answer out loud or on paper, then open the notes and log the gap in *Vague answers to redo* in `TRACKER.md`.
+## How to use the replan
 
-## Office gap 1, 30 min — `d1` from blank
+First half: theory and closed-notes recall. Second half: practical work, starting with one independent C function. Evening: spoken answers, project walkthroughs, or a mock. Use office gaps as they come; don't assume seven study hours.
 
-Copy `c/hr/d1-min-time.c` to `/tmp`, delete the body of `minTime`, keep `main`. Timer on, notes closed, `./run.sh d1` must show 7/7. Before you write a line, answer three things in a comment: the starting `lo` and `hi` and why `hi` is a `long long`, what you reset on each guess, and what you return.
+The four daily DSA problems (two easy, two medium) are a practice pool, not a quota. Start with one easy function; try a medium when you can implement, test, and explain the easy one independently. Old `d1`–`d7` redos are optional. No catch-up debt. Each drill provides `main`, input handling, a signature, constraints, and tests. You write the logic and debug first. On request: one hint at a time; no unsolicited review or generated solution unless you explicitly ask.
 
-## Office gap 2, 30 min — 60-second answers
+Teaching format: hands-on whiteboard mentoring. Start with a concrete puzzle and let you predict, then reveal the trap and give the plain-language definition. Try it on your VM with expected output; for kernel topics trace the relevant code in `~/Documents/linux` (`origin/master`). Use short asides where useful, a one-line **Moral**, and a **Your turn** exercise you implement yourself. Teach one concept at a time.
 
-Five answers, one minute each, spoken: what a process is in the kernel (`task_struct`, `mm_struct`); what `copy_process` does, in order; thread versus process (what `CLONE_VM` shares); how a runnable thread reaches a CPU (run queue, `schedule`, `context_switch`, CR3, `switch_to`); spinlock versus mutex, and when `spin_lock_irqsave` is needed.
+## First half — C recall
 
-## Office gap 3, 35 min — `d2` from blank, and daily DSA
+Arrays, bounds, function parameters, and how to represent “no result” separately from an integer value. Explain each without notes before checking.
 
-`d2` the same way as `d1`. If time is left, start `p10e1`.
+## Second half — one independent C function
 
-## 7:00–9:00 pm — diagnostic mock
+Second-largest distinct element: use the provided `main` and implement only `second_largest`. No sorting; aim for O(n) time and O(1) extra space. Test duplicate maxima, negatives, and no-result inputs. Record time, what passed, and whether you needed a hint. Optional next pick: `p10e1`; `d1` is not the starting task.
 
-Twenty questions across all topics, two minutes each, scored 0, 1, or 2. Topics: process and thread, scheduling, synchronization, memory and page fault, `kmalloc` and GFP flags, debugging and oops, KVM and SNP, P-state and CPPC, C memory. Log every 0 and 1.
+## Evening — short diagnostic
 
-## 9:00–10:00 pm — rank, then daily DSA
-
-Rank the five weakest topics. They drive the Saturday and Sunday repair blocks. Then the daily DSA set: `p10e1` set bits, `p10e2` balanced brackets, `p10m1` pair count, `p10m2` subarray sum equal to k. Easy 20 minutes, medium 35. Whatever is not done moves to Saturday morning.
+Do five 60-second spoken answers: process, `copy_process`, thread versus process, thread to CPU, and spinlock versus mutex. Log what you couldn't explain and use it to pick weekend repairs. The longer mock is optional today.
 
 ---
 
 # Day 9 — Friday 11 December — his domain
 
-## Office morning — daily DSA
+## Second half — optional DSA picks (choose one)
 
-`p11e1` rotate (k up to 10^18), `p11e2` backspace. Medium ones in the evening.
+`p11e1` rotate (k up to 10^18), `p11e2` backspace. Choose from the easy and medium picks below in the same practical block.
 
 ## 2:30–4:00 pm — Intel power
 
@@ -555,7 +553,7 @@ HWP and the `IA32_HWP_REQUEST` fields (min, max, desired, EPP), EPP, `intel_psta
 
 `turbostat`, `cpupower frequency-info` and `idle-info`, `x86_energy_perf_policy`. Read every column you show. If one is not available on the VM, say why: no MSR access in the guest.
 
-## 5:00–5:35 pm — `d3` from blank
+## 5:00–5:35 pm — optional `d3` redo (swap for the daily C pick)
 
 ## 7:00–7:45 pm — P-state story
 
@@ -565,7 +563,7 @@ Spoken, timed at three minutes, recorded. Problem, what you integrated, how you 
 
 `schedutil` → `amd-pstate` → CPPC, then the Intel HWP path for the same decision. One sentence on where each one writes the hardware.
 
-## 9:00–10:00 pm — daily DSA medium
+## Second half — optional DSA picks (choose one)
 
 `p11m1` next greater element (monotonic stack), `p11m2` window maximum (deque).
 
@@ -579,15 +577,15 @@ From Thursday's ranking. Read, close, explain, reopen, fix.
 
 ## 10:30 am–12:00 pm — weakest topic 2
 
-## 12:00–12:35 pm — `d4` from blank
+## 12:00–12:35 pm — optional `d4` redo (swap for the daily C pick)
 
 ## 2:30–4:30 pm — debugging, hands-on
 
 Write a buggy module, trigger the oops, decode it with `faddr2line` or `scripts/decode_stacktrace.sh`. Then a use-after-free under KASAN and read the report: allocation stack, free stack, access.
 
-## 4:30–5:05 pm — `d5` from blank
+## 4:30–5:05 pm — optional `d5` redo (swap for the daily C pick)
 
-## 5:15–7:00 pm — daily DSA
+## Second half — optional DSA picks (choose one)
 
 `p12e1` merge sorted, `p12e2` list dedupe, `p12m1` reverse in k-groups, `p12m2` minimum rooms (interval sweep).
 
@@ -607,7 +605,7 @@ Timed, three minutes each.
 
 Page walk, the page fault path, `kmalloc` versus `vmalloc`, GFP flags, and which contexts may sleep.
 
-## 10:30–11:05 am — `d6` from blank
+## 10:30–11:05 am — optional `d6` redo (swap for the daily C pick)
 
 ## 11:30 am–12:30 pm — synchronization part 3
 
@@ -615,9 +613,9 @@ Recall first. Then `c/02-bounded-buffer.c` from blank; it must print `ok`.
 
 ## 2:30–4:30 pm — weakest topics 4 and 5
 
-## 4:30–5:05 pm — `d7` from blank
+## 4:30–5:05 pm — optional `d7` redo (swap for the daily C pick)
 
-## 5:15–7:00 pm — daily DSA
+## Second half — optional DSA picks (choose one)
 
 `p13e1` count of x (lower and upper bound), `p13e2` integer square root, `p13m1` top-k, `p13m2` ship capacity (binary search on the answer).
 
@@ -649,15 +647,15 @@ Every line, and for each the question "how did you prove it?".
 
 ## 8:15–9:00 pm — three questions for him, written
 
-## 9:00–10:00 pm — daily DSA
+## Second half — optional DSA picks (choose one)
 
-`p14e1` find the judge, `p14e2` spiral, `p14m1` build order (topological sort with a min-heap), `p14m2` grid steps (BFS). Medium ones may run into Tuesday's office gaps.
+`p14e1` find the judge, `p14e2` spiral, `p14m1` build order (topological sort with a min-heap), `p14m2` grid steps (BFS). Skip the rest without carrying them forward.
 
 ---
 
 # Day 13 — Tuesday 15 December — mock 3
 
-## Office gaps — clear the *Vague answers* list, then daily DSA easy
+## Second half — optional DSA picks (choose one)
 
 `p15e1` climb stairs, `p15e2` maximum subarray (Kadane).
 
@@ -665,7 +663,7 @@ Every line, and for each the question "how did you prove it?".
 
 The full interview shape: intro, resume, technical, live C, your questions for him.
 
-## 8:30–10:00 pm — repair, then daily DSA medium
+## Second half — optional DSA picks (choose one)
 
 `p15m1` coin change, `p15m2` LCS.
 
@@ -673,9 +671,9 @@ The full interview shape: intro, resume, technical, live C, your questions for h
 
 # Day 14 — Wednesday 16 December — last repairs
 
-## Office gaps — the three stories, timed; daily DSA
+## Second half — optional DSA picks (choose one)
 
-`p16e1` tree height, `p16e2` reverse bits, `p16m1` union-find, `p16m2` trie.
+Time the three stories in the first half. `p16e1` tree height, `p16e2` reverse bits, `p16m1` union-find, `p16m2` trie.
 
 ## 7:00–9:30 pm — repair anything still vague
 
@@ -687,9 +685,9 @@ Write the final revision card.
 
 # Day 15 — Thursday 17 December — light
 
-## Office gaps — daily DSA, last set
+## Second half — optional familiar C warm-up
 
-`p17e1` anagram, `p17e2` majority (Boyer-Moore), `p17m1` 0/1 knapsack, `p17m2` LIS in O(n log n). Do not chase one that will not pass; move on.
+Skip new problems today; revisit one only if already attempted. `p17e1` anagram, `p17e2` majority (Boyer-Moore), `p17m1` 0/1 knapsack, `p17m2` LIS in O(n log n). Do not chase one that will not pass; move on.
 
 ## Evening — revision card only
 
