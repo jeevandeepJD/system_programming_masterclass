@@ -538,6 +538,17 @@ Use the sequence below for the first-half recall and the first practical C slot.
 - **Mon 14:** Merge sort, quicksort, and heapsort. Trace merge, partition, and sift-down; implement one helper. Know when counting and radix sort apply and what extra space or input assumptions they need.
 - **Mon 14 evening:** Closed-notes checkpoint, before the IBM interview: explain array versus linked-list tradeoffs, trace one list mutation and both stack and queue operations, and compare the sorts from memory. Write one randomly chosen list, stack, queue, or sorting function from its signature. Test empty/singleton inputs and relevant duplicates or boundary cases; record gaps and redo the weakest one.
 
+### Common interview problems — swap into the daily C slot
+
+Start with a puzzle: is `00100` a palindrome as a string? What about its numeric value `100`? Same word, different representation and input contract. Trace the variants first; implement one, not all four in a sitting.
+
+- **Thu — strings and arrays:** exact-match string palindrome (empty, one character, mixed case); integer-array palindrome (empty, negatives, duplicates). Other picks: reverse a string in place, find a character's frequency, move zeros to the end while preserving order.
+- **Fri — integers and lists:** decimal integer palindrome (no string conversion; negatives are false; test zero, trailing zeros, and near `INT_MAX`). Other picks: reverse a singly linked list or find its middle.
+- **Sat — list, stack, queue:** palindrome over singly linked-list values (restore the list if you mutate it); balanced brackets; circular queue wraparound. Empty and single-node lists count as palindromes.
+- **Sun/Mon — search and sorted data:** binary search for the first occurrence; merge two sorted arrays; find a pair with a target sum in a sorted array. Use the existing sorting practice first.
+
+Each selected drill comes with `main`, a function signature, sample input/output, and edge tests. You write the logic. For Monday recall, explain what changes across string, integer, array, and list palindrome inputs before choosing how to implement one.
+
 ## First half — C recall
 
 Arrays, bounds, function parameters, and how to represent “no result” separately from an integer value. Explain each without notes before checking.

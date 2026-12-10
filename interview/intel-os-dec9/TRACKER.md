@@ -121,6 +121,8 @@ Replanned at 10:17 am: Day 1 evening not done (slept). `00-pointers.c` dropped (
 
 ## Replan — interview Friday 18 December
 
+Common C drills are [swap-in practice](intel-os-dec9.md#common-interview-problems--swap-into-the-daily-c-slot), not extra homework. Before IBM, trace palindrome variants for strings, integers, arrays, and linked lists; implement one independently.
+
 First half: theory and closed-notes recall. Second half: practice; start with one independent C function. Evening: spoken answers, project work, or mock. See the [replan and teaching format](intel-os-dec9.md#how-to-use-the-replan). Four daily DSA problems are optional picks, not a quota. Generate tests with `python3 tools/make_hr_daily.py` from the repo root. Older C redos are optional swaps; no carryover backlog.
 
 ### Thu 10 Dec — diagnostic
