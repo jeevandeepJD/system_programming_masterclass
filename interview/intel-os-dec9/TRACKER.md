@@ -187,6 +187,7 @@ First half: theory and closed-notes recall. Second half: practice; start with on
 
 | Block | Status | Evidence / note |
 |---|---|---|
+| Before mock — [core C and DSA checkpoint](intel-os-dec9.md#tuesday-15-december-checkpoint--core-c-and-dsa-recall): lists, stacks, queues, sorting | todo | Closed-notes traces and comparisons; one function plus edge cases; log weakest topic |
 | Optional DSA picks — `p15e1` `p15e2` `p15m1` `p15m2` (1-D DP, Kadane, coin change, LCS); easy 20 min, medium 35 min | optional | `c/hr/DAILY.md` |
 | Office gaps — clear the *Vague answers* list | todo | |
 | 7:00 pm — mock 3: intro, resume, technical, live C, questions; include a kernel stall scenario and one real debugging story | todo | First evidence, tool choice and why; symptom → hypothesis → evidence → fix → validation |

@@ -525,6 +525,17 @@ The four daily DSA problems (two easy, two medium) are a practice pool, not a qu
 
 Teaching format: hands-on whiteboard mentoring. Start with a concrete puzzle and let you predict, then reveal the trap and give the plain-language definition. Try it on your VM with expected output; for kernel topics trace the relevant code in `~/Documents/linux` (`origin/master`). Use short asides where useful, a one-line **Moral**, and a **Your turn** exercise you implement yourself. Teach one concept at a time.
 
+### Tuesday 15 December checkpoint — core C and DSA recall
+
+Use the sequence below for the first-half recall and the first practical C slot. It takes priority over optional DSA picks and old redos; keep the kernel debugging lab and mocks. Use provided boilerplate and tests, then write one representative function independently per session.
+
+- **Thu 10:** Arrays, strings, loops, bounds, and function parameters. Implement second-largest distinct; trace an empty string and its terminator.
+- **Fri 11:** Pointers, structs, and allocation/free. Trace singly linked-list traversal, insertion, and deletion; implement one operation and test empty and single-node lists.
+- **Sat 12:** Linked-list reversal and stack/queue operations. Trace push/pop, enqueue/dequeue, and circular-buffer wraparound. Implement one operation; check empty/full behavior.
+- **Sun 13:** Bubble, selection, and insertion sort. Trace each on a tiny array with duplicates; implement insertion sort. Recall best/worst time, stability, and extra space.
+- **Mon 14:** Merge sort, quicksort, and heapsort. Trace merge, partition, and sift-down; implement one helper. Know when counting and radix sort apply and what extra space or input assumptions they need.
+- **Tue 15:** Closed-notes checkpoint before the evening mock: explain array versus linked-list tradeoffs, trace one list mutation and both stack and queue operations, and compare the sorts from memory. Write one randomly chosen list, stack, queue, or sorting function from its signature. Test empty/singleton inputs and relevant duplicates or boundary cases; record gaps and redo the weakest one.
+
 ## First half — C recall
 
 Arrays, bounds, function parameters, and how to represent “no result” separately from an integer value. Explain each without notes before checking.
