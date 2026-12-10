@@ -181,17 +181,15 @@ First half: theory and closed-notes recall. Second half: practice; start with on
 | Office gap 3 — resume defence: every line, "how did you prove it?" | todo | |
 | 7:00 pm — turbostat or cpupower source: one code path end to end | todo | |
 | 8:15 pm — three questions to ask him, written | todo | |
-| 9:00 pm — revision | todo | |
+| Evening — [core C and DSA checkpoint](intel-os-dec9.md#monday-14-december-checkpoint--core-c-and-dsa-recall) before IBM | todo | Closed-notes traces and sort comparisons; one function plus edge cases |
 
-### Tue 15 Dec — mock 3
+### Tue 15 Dec — IBM Linux Kernel Developer interview, 11:00 a.m. IST
 
 | Block | Status | Evidence / note |
 |---|---|---|
-| Before mock — [core C and DSA checkpoint](intel-os-dec9.md#tuesday-15-december-checkpoint--core-c-and-dsa-recall): lists, stacks, queues, sorting | todo | Closed-notes traces and comparisons; one function plus edge cases; log weakest topic |
-| Optional DSA picks — `p15e1` `p15e2` `p15m1` `p15m2` (1-D DP, Kadane, coin change, LCS); easy 20 min, medium 35 min | optional | `c/hr/DAILY.md` |
-| Office gaps — clear the *Vague answers* list | todo | |
-| 7:00 pm — mock 3: intro, resume, technical, live C, questions; include a kernel stall scenario and one real debugging story | todo | First evidence, tool choice and why; symptom → hypothesis → evidence → fix → validation |
-| 8:30 pm — repair | todo | |
+| Before interview — light recall: intro, debugging story, process/memory | todo | No new topics or timed coding |
+| 11:00 a.m. IST — IBM interview | todo | |
+| After interview — debrief and one repair for Intel | todo | Questions asked, gaps, one next step; no full evening mock |
 
 ### Wed 16 Dec — last repairs
 

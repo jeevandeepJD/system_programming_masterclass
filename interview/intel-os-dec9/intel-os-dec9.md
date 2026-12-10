@@ -525,7 +525,9 @@ The four daily DSA problems (two easy, two medium) are a practice pool, not a qu
 
 Teaching format: hands-on whiteboard mentoring. Start with a concrete puzzle and let you predict, then reveal the trap and give the plain-language definition. Try it on your VM with expected output; for kernel topics trace the relevant code in `~/Documents/linux` (`origin/master`). Use short asides where useful, a one-line **Moral**, and a **Your turn** exercise you implement yourself. Teach one concept at a time.
 
-### Tuesday 15 December checkpoint — core C and DSA recall
+### Monday 14 December checkpoint — core C and DSA recall
+
+IBM Linux Kernel Developer interview: Tuesday 15 December, 11:00 a.m. IST. Finish the checkpoint Monday; Tuesday morning is light recall only. Intel remains Friday 18 December.
 
 Use the sequence below for the first-half recall and the first practical C slot. It takes priority over optional DSA picks and old redos; keep the kernel debugging lab and mocks. Use provided boilerplate and tests, then write one representative function independently per session.
 
@@ -534,7 +536,7 @@ Use the sequence below for the first-half recall and the first practical C slot.
 - **Sat 12:** Linked-list reversal and stack/queue operations. Trace push/pop, enqueue/dequeue, and circular-buffer wraparound. Implement one operation; check empty/full behavior.
 - **Sun 13:** Bubble, selection, and insertion sort. Trace each on a tiny array with duplicates; implement insertion sort. Recall best/worst time, stability, and extra space.
 - **Mon 14:** Merge sort, quicksort, and heapsort. Trace merge, partition, and sift-down; implement one helper. Know when counting and radix sort apply and what extra space or input assumptions they need.
-- **Tue 15:** Closed-notes checkpoint before the evening mock: explain array versus linked-list tradeoffs, trace one list mutation and both stack and queue operations, and compare the sorts from memory. Write one randomly chosen list, stack, queue, or sorting function from its signature. Test empty/singleton inputs and relevant duplicates or boundary cases; record gaps and redo the weakest one.
+- **Mon 14 evening:** Closed-notes checkpoint, before the IBM interview: explain array versus linked-list tradeoffs, trace one list mutation and both stack and queue operations, and compare the sorts from memory. Write one randomly chosen list, stack, queue, or sorting function from its signature. Test empty/singleton inputs and relevant duplicates or boundary cases; record gaps and redo the weakest one.
 
 ## First half — C recall
 
@@ -664,19 +666,15 @@ Every line, and for each the question "how did you prove it?".
 
 ---
 
-# Day 13 — Tuesday 15 December — mock 3
+# Day 13 — Tuesday 15 December — IBM interview, 11:00 a.m. IST
 
-## Second half — optional DSA picks (choose one)
+## Before 11:00 a.m. — light recall only
 
-`p15e1` climb stairs, `p15e2` maximum subarray (Kadane).
+Rehearse your intro, one kernel debugging story, and one process/memory answer. No new topics or timed coding. Keep the interview slot clear.
 
-## 7:00–8:30 pm — mock 3
+## After the interview — debrief
 
-The full interview shape: intro, resume, technical, live C, your questions for him. Include a closed-notes debugging scenario: the kernel stalls under load without an oops. State what evidence you would collect first and why. Explain when you would choose ftrace, perf, or lockdep; tie each choice to a hypothesis. Close with one real debugging story (such as your QEMU/KVM/EDK2 launch failure): symptom → hypothesis → evidence → fix → validation. Separate what you personally did from what the team did.
-
-## Second half — optional DSA picks (choose one)
-
-`p15m1` coin change, `p15m2` LCS.
+Write down what IBM asked, what you could explain, and one gap to repair for Intel. Keep evening prep light. If useful, talk through a kernel stall with no oops: what evidence comes first, and when would you use ftrace, perf, or lockdep? Use your real debugging story to practise symptom → hypothesis → evidence → fix → validation.
 
 ---
 

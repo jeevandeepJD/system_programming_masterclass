@@ -48,7 +48,7 @@ parts = [p for p in re.split(r"(?m)^(?=# )", md) if p.strip()]
 names = ["00-how-to-use", "01-wed-2-dec-os-fundamentals", "02-thu-3-dec-c-and-kernel", "03-fri-4-dec-debugging",
          "04-sat-5-dec-sev-snp", "05-sun-6-dec-pstate", "06-mon-7-dec-memory", "07-tue-8-dec-mock",
          "08-thu-10-dec-diagnostic", "09-fri-11-dec-his-domain", "10-sat-12-dec-repair-1", "11-sun-13-dec-repair-2-mock-2",
-         "12-mon-14-dec-his-commits", "13-tue-15-dec-mock-3", "14-wed-16-dec-last-repairs", "15-thu-17-dec-light", "16-three-stories"]
+         "12-mon-14-dec-his-commits", "13-tue-15-dec-ibm-interview", "14-wed-16-dec-last-repairs", "15-thu-17-dec-light", "16-three-stories"]
 assert len(parts) == len(names), len(parts)
 for text, name in zip(parts, names):
     render(text.strip().rstrip("-").strip() + "\n", name)
