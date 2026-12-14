@@ -19,7 +19,7 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 - **Interview moved:** Friday 18 December 2026 (decided 9 Dec, 9:54 pm). Hours unchanged.
 - **State on 9 Dec:** learner reports Days 1–7 all studied, plus extra (debugging, virtualization, SNP, P-state/C-state and his tools, virtual memory, synchronization part 3, `d2`–`d7`). Not yet proven: treat every topic as `taught` until it survives a mock.
 - **This week's job:** no new material. Prove it out loud under time, log every vague answer, repair it, and keep C sharp with timed redos from a blank file.
-- **Next:** Monday 14 Dec — resume array bounds and function parameters; write one palindrome function and log time, tests, and complexity. IBM cancelled; Intel Friday is the only target.
+- **Next:** Monday 14 Dec — C foundations, then start the CPUFreq customer-requirement module. See the active sprint below.
 
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
 
@@ -173,42 +173,14 @@ First half: theory and closed-notes recall. Second half: practice; start with on
 | 7:00 pm — mock 2: 60 min, 40 technical + 20 live C | todo | |
 | 8:30 pm — repair the two worst answers | todo | |
 
-### Mon 14 Dec — his commits
+### Active sprint — Intel Friday 18 December
 
-| Block | Status | Evidence / note |
+| Day | Main work | Evidence |
 |---|---|---|
-| Optional DSA picks — `p14e1` `p14e2` `p14m1` `p14m2` (degrees, spiral, topo sort + min-heap, grid BFS); easy 20 min, medium 35 min | optional | `c/hr/DAILY.md` |
-| Office gap 1 — pick 5 of his upstream commits; for each: problem, fix, how you would test it | todo | |
-| Office gap 2 — two HackerRank redos, the ones that failed or ran over time | todo | |
-| Office gap 3 — resume defence: every line, "how did you prove it?" | todo | |
-| 7:00 pm — turbostat or cpupower source: one code path end to end | todo | |
-| 8:15 pm — three questions to ask him, written | todo | |
-| Evening — [core C and DSA checkpoint](intel-os-dec9.md#monday-14-december-checkpoint--core-c-and-dsa-recall) for Intel | todo | Closed-notes traces and sort comparisons; one function plus edge cases |
-
-### Tue 15 Dec — Intel rehearsal
-
-| Block | Status | Evidence / note |
-|---|---|---|
-| First half — CPUFreq, AMD CPPC vs Intel HWP, C-state residency, debugging story | todo | Policy vs measurement; evidence and validation |
-| Second half — one independent C drill from Monday’s weakest area | todo | Edge tests, time and auxiliary space |
-| Evening — short Intel mock | todo | One gap to redo Wednesday and retest Thursday |
-
-### Wed 16 Dec — last repairs
-
-| Block | Status | Evidence / note |
-|---|---|---|
-| Optional DSA picks — `p16e1` `p16e2` `p16m1` `p16m2` (parent-array height, bit reverse, DSU, trie); easy 20 min, medium 35 min | optional | `c/hr/DAILY.md` |
-| Office gaps — the three stories once more, timed; one fresh C problem | todo | |
-| 7:00 pm — repair anything still vague; final revision card | todo | |
-| 9:30 pm — stop | todo | |
-
-### Thu 17 Dec — light
-
-| Block | Status | Evidence / note |
-|---|---|---|
-| Optional DSA picks — `p17e1` `p17e2` `p17m1` `p17m2` (anagram, Boyer-Moore, 0/1 knapsack, LIS n log n); easy 20 min, medium 35 min | optional | `c/hr/DAILY.md` |
-| Evening — revision card only, 45 min; no new material; sleep by 10:30 | todo | |
-
+| Mon 14 — C/system programming | C foundations; customer CPUFreq module baseline; one independent C function | Baseline or verified no-policy path; tests and complexity |
+| Tue 15 — C/system programming | Lists/stacks/queues and sorts; basic driver lifecycle; inject and debug your own fault | Reproduction, logs/trace, fix and same-test retest; one closed-notes C function |
+| Wed 16 — resume | AMD P-state, CPPC versus Intel HWP, platform validation | Timed story, real code path and one verified result |
+| Thu 17 — resume | SNP launch debugging, resume mock, final card | Evidence-to-fix story and one repaired answer |
 
 ## Facts to fill from your own work
 

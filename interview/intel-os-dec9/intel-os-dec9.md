@@ -525,18 +525,9 @@ The four daily DSA problems (two easy, two medium) are a practice pool, not a qu
 
 Teaching format: hands-on whiteboard mentoring. Start with a concrete puzzle and let you predict, then reveal the trap and give the plain-language definition. Try it on your VM with expected output; for kernel topics trace the relevant code in `~/Documents/linux` (`origin/master`). Use short asides where useful, a one-line **Moral**, and a **Your turn** exercise you implement yourself. Teach one concept at a time.
 
-### Monday 14 December checkpoint — core C and DSA recall
+### Active plan — 14–17 December
 
-The IBM interview was cancelled. Intel on Friday 18 December is the only interview target. Treat earlier drills as a reference, not a backlog.
-
-Use the sequence below for the first-half recall and the first practical C slot. It takes priority over optional DSA picks and old redos; keep the kernel debugging lab and mocks. Use provided boilerplate and tests, then write one representative function independently per session.
-
-- **Thu 10:** Arrays, strings, loops, bounds, and function parameters. Implement second-largest distinct; trace an empty string and its terminator.
-- **Fri 11:** Pointers, structs, and allocation/free. Trace singly linked-list traversal, insertion, and deletion; implement one operation and test empty and single-node lists.
-- **Sat 12:** Linked-list reversal and stack/queue operations. Trace push/pop, enqueue/dequeue, and circular-buffer wraparound. Implement one operation; check empty/full behavior.
-- **Sun 13:** Bubble, selection, and insertion sort. Trace each on a tiny array with duplicates; implement insertion sort. Recall best/worst time, stability, and extra space.
-- **Mon 14:** Merge sort, quicksort, and heapsort. Trace merge, partition, and sift-down; implement one helper. Know when counting and radix sort apply and what extra space or input assumptions they need.
-- **Mon 14 evening:** Closed-notes checkpoint, for Intel: explain array versus linked-list tradeoffs, trace one list mutation and both stack and queue operations, and compare the sorts from memory. Write one randomly chosen list, stack, queue, or sorting function from its signature. Test empty/singleton inputs and relevant duplicates or boundary cases; record gaps and redo the weakest one.
+Earlier days are reference only. Use Days 12–15 below: two days for C and the customer driver requirement, then two days for resume-based Intel prep. First half is theory, second half is practical work, and evening is spoken recall or a mock. Prioritize what you can demonstrate independently; this is a focused pass, not mastery of every topic.
 
 ### Common interview problems — swap into the daily C slot
 
@@ -547,9 +538,9 @@ Start with a puzzle: is `00100` a palindrome as a string? What about its numeric
 - **Sat — list, stack, queue:** palindrome over singly linked-list values (restore the list if you mutate it); balanced brackets; circular queue wraparound. Empty and single-node lists count as palindromes.
 - **Sun/Mon — search and sorted data:** binary search for the first occurrence; merge two sorted arrays; find a pair with a target sum in a sorted array. Use the existing sorting practice first.
 
-Each selected drill comes with `main`, a function signature, sample input/output, and edge tests. You write the logic. For Monday recall, explain what changes across string, integer, array, and list palindrome inputs before choosing how to implement one.
+Each selected drill comes with `main`, a function signature, sample input/output, and edge tests. You write the logic. For C recall, explain what changes across string, integer, array, and list palindrome inputs before choosing how to implement one.
 
-Efficiency is part of every drill. Define the input size (characters, digits, elements, or nodes), state worst-case time and auxiliary space, and justify both by counting passes, buffers, and recursion frames. Mention early exits separately from the worst case. For palindrome drills, target O(n) time and O(1) extra space for strings and arrays, O(d) time and O(1) extra space without overflow for an integer with d digits, and O(n) time for lists. For lists, compare a buffer or stack with an in-place approach that restores the input. During Monday recall, compare sorting best, average, and worst cases, auxiliary space, and stability; state any assumptions behind the bounds.
+Efficiency is part of every drill. Define the input size (characters, digits, elements, or nodes), state worst-case time and auxiliary space, and justify both by counting passes, buffers, and recursion frames. Mention early exits separately from the worst case. For palindrome drills, target O(n) time and O(1) extra space for strings and arrays, O(d) time and O(1) extra space without overflow for an integer with d digits, and O(n) time for lists. For lists, compare a buffer or stack with an in-place approach that restores the input. During sorting recall, compare sorting best, average, and worst cases, auxiliary space, and stability; state any assumptions behind the bounds.
 
 ## First half — C recall
 
@@ -655,71 +646,67 @@ Sixty minutes: forty technical, twenty live C.
 
 ---
 
-# Day 12 — Monday 14 December — his commits
+# Day 12 — Monday 14 December — C and driver baseline
 
-## Office gap 1 — five of his upstream commits
+## First half — C foundations
 
-`git log --author="Kaushlendra" origin/master` in `~/Documents/linux`. For each one: the problem, the fix, and how you would test it.
+Arrays versus pointer parameters, strings and bounds, structs, pointer lifetime, and allocation/free. Trace list insertion/deletion, stack push/pop, and queue enqueue/dequeue. Predict first, then verify.
 
-## Office gap 2 — two HackerRank redos
+## Second half — customer requirement, first working build
 
-The ones that failed or ran over time.
+Customer: “Given a Linux CPU number, report its CPUFreq policy's related CPUs and min/max limits in kHz. Never change policy or hardware state. Report invalid CPUs and missing policies clearly.” Check for CPUFreq sysfs policies and headers matching the running kernel. Learn module init/exit, build/load/unload, kernel logs, and policy reference ownership. You write the entire module and build file; coaching is process and API questions only. Compare a working snapshot to sysfs where available; otherwise verify the no-policy path and record the coverage gap.
 
-## Office gap 3 — resume defence
+## Evening — one independent C function
 
-Every line, and for each the question "how did you prove it?".
-
-## 7:00–8:15 pm — one tool code path
-
-`turbostat` or `cpupower` source: one code path end to end.
-
-## 8:15–9:00 pm — three questions for him, written
-
-## Second half — optional DSA picks (choose one)
-
-`p14e1` find the judge, `p14e2` spiral, `p14m1` build order (topological sort with a min-heap), `p14m2` grid steps (BFS). Skip the rest without carrying them forward.
+Pick palindrome or a list operation. Use provided boilerplate and tests for this separate C drill. Explain edge cases, worst-case time, and auxiliary space.
 
 ---
 
-# Day 13 — Tuesday 15 December — Intel rehearsal
+# Day 13 — Tuesday 15 December — C and driver debugging
 
-## First half — power and debugging recall
+## First half — DSA and driver fundamentals
 
-Explain what a CPUFreq policy controls versus what you measured. Trace your AMD P-state/CPPC path, then contrast it with Intel HWP and C-state residency. Rehearse your QEMU/KVM/EDK2 debugging story: symptom, hypothesis, evidence, fix, validation.
+Trace bubble, selection, insertion, merge, quick, and heap sort. Compare best/average/worst time, space, and stability; know when counting/radix apply. Review stack/queue boundaries and list ownership. Distinguish module init/exit from device probe/remove; contrast a diagnostic module with a bound driver, and know where file operations fit in a character device.
 
-## Second half — one independent C drill
+## Second half — customer bug ticket
 
-Pick the weakest topic from Monday: palindrome, linked list, stack, queue, or sorting. Use a provided harness, test edge cases, and justify worst-case time and auxiliary space.
+“The snapshot doesn't match the requested CPU.” Once your baseline works, choose and introduce the fault yourself. Create a test that distinguishes correct and incorrect behavior, inspect `dmesg`, use dynamic debug for values and ftrace if useful for call flow, fix it, and rerun the same test. If CPUFreq is absent, demonstrate the mismatch with logged arguments and leave successful policy validation explicitly unverified.
 
-## Evening — short Intel mock
+## Evening — closed-notes check
 
-Practise your intro, one power or debugging question, and one OS fundamentals question. Pick one concrete gap to redo Wednesday and retest Thursday without notes. The CPUFreq module lab is optional after Intel, not catch-up work.
-
----
-
-# Day 14 — Wednesday 16 December — last repairs
-
-## Second half — optional DSA picks (choose one)
-
-Time the three stories in the first half. `p16e1` tree height, `p16e2` reverse bits, `p16m1` union-find, `p16m2` trie.
-
-## 7:00–9:30 pm — repair anything still vague
-
-Write the final revision card.
-
-## 9:30 pm — stop
+Write one sort helper, stack/queue operation, or list mutation from a signature. Run edge tests and justify complexity. Summarize the driver bug as symptom → evidence → fix → retest. Don't carry unfinished implementation into resume days.
 
 ---
 
-# Day 15 — Thursday 17 December — light
+# Day 14 — Wednesday 16 December — resume: power and platform work
 
-## Second half — optional familiar C warm-up
+## First half — power story and fundamentals
 
-Skip new problems today; revisit one only if already attempted. `p17e1` anagram, `p17e2` majority (Boyer-Moore), `p17m1` 0/1 knapsack, `p17m2` LIS in O(n log n). Do not chase one that will not pass; move on.
+Explain your AMD P-state/CPUFreq/CPPC integration: what you changed, what Linux requested, what the hardware selected, and what you measured. Contrast Intel HWP/EPP and C-state residency without claiming Intel implementation experience.
 
-## Evening — revision card only
+## Second half — evidence walkthrough
 
-Forty-five minutes, no new material. Sleep by 10:30.
+Pick one real patch or integration path. Walk it from entry point to hardware-facing step; name files you can verify, a failure case, and the actual validation. Use upstream `~/Documents/linux` (`origin/master`) for mechanisms; don't confuse upstream with your downstream changes.
+
+## Evening — resume mock
+
+Two-minute intro, three-minute power story, and follow-ups on ownership, backports, testing, and regressions. Log one weak answer.
+
+---
+
+# Day 15 — Thursday 17 December — resume: SNP, debugging, final mock
+
+## First half — SEV-SNP and launch failure
+
+Trace one actual change and your QEMU/KVM/EDK2 launch failure: symptom → hypothesis → evidence → fix → validation. Separate your contribution from team work. Review process/context switch, page faults, and locking only where they support your answers.
+
+## Second half — resume-based mock
+
+Rehearse the intro, P-state, SNP, and one platform/backport example. Include one debugging follow-up: what evidence would you collect first, and why? Repair the weakest answer from Wednesday and test it with a different follow-up.
+
+## Evening — final card only
+
+Capture verified facts, measurements, and two questions for Intel. No new material or unfinished lab work.
 
 ## Friday 18 December — interview day
 
