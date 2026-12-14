@@ -19,7 +19,7 @@ PDFs after editing the plan: `python3 tools/render_interview_pdfs.py`.
 - **Interview moved:** Friday 18 December 2026 (decided 9 Dec, 9:54 pm). Hours unchanged.
 - **State on 9 Dec:** learner reports Days 1–7 all studied, plus extra (debugging, virtualization, SNP, P-state/C-state and his tools, virtual memory, synchronization part 3, `d2`–`d7`). Not yet proven: treat every topic as `taught` until it survives a mock.
 - **This week's job:** no new material. Prove it out loud under time, log every vague answer, repair it, and keep C sharp with timed redos from a blank file.
-- **Next:** Thursday 10 Dec — C recall first; second half, implement only `second_largest` using the provided boilerplate. Log time, tests, and hints.
+- **Next:** Monday 14 Dec — resume array bounds and function parameters; write one palindrome function and log time, tests, and complexity. IBM cancelled; Intel Friday is the only target.
 
 Status words: `todo`, `taught` (material covered, no explain-back yet), `done` (explained back or tests pass), `vague` (redo in a catch-up block).
 
@@ -121,7 +121,7 @@ Replanned at 10:17 am: Day 1 evening not done (slept). `00-pointers.c` dropped (
 
 ## Replan — interview Friday 18 December
 
-Common C drills are [swap-in practice](intel-os-dec9.md#common-interview-problems--swap-into-the-daily-c-slot), not extra homework. Before IBM, trace palindrome variants for strings, integers, arrays, and linked lists; implement one independently. For each drill, record the input size, worst-case time, auxiliary space, and what drives both bounds.
+Common C drills are [swap-in practice](intel-os-dec9.md#common-interview-problems--swap-into-the-daily-c-slot), not extra homework. For Intel, trace palindrome variants for strings, integers, arrays, and linked lists; implement one independently. For each drill, record the input size, worst-case time, auxiliary space, and what drives both bounds.
 
 First half: theory and closed-notes recall. Second half: practice; start with one independent C function. Evening: spoken answers, project work, or mock. See the [replan and teaching format](intel-os-dec9.md#how-to-use-the-replan). Four daily DSA problems are optional picks, not a quota. Generate tests with `python3 tools/make_hr_daily.py` from the repo root. Older C redos are optional swaps; no carryover backlog.
 
@@ -183,15 +183,15 @@ First half: theory and closed-notes recall. Second half: practice; start with on
 | Office gap 3 — resume defence: every line, "how did you prove it?" | todo | |
 | 7:00 pm — turbostat or cpupower source: one code path end to end | todo | |
 | 8:15 pm — three questions to ask him, written | todo | |
-| Evening — [core C and DSA checkpoint](intel-os-dec9.md#monday-14-december-checkpoint--core-c-and-dsa-recall) before IBM | todo | Closed-notes traces and sort comparisons; one function plus edge cases |
+| Evening — [core C and DSA checkpoint](intel-os-dec9.md#monday-14-december-checkpoint--core-c-and-dsa-recall) for Intel | todo | Closed-notes traces and sort comparisons; one function plus edge cases |
 
-### Tue 15 Dec — IBM Linux Kernel Developer interview, 11:00 a.m. IST
+### Tue 15 Dec — Intel rehearsal
 
 | Block | Status | Evidence / note |
 |---|---|---|
-| Before interview — light recall: intro, debugging story, process/memory | todo | No new topics or timed coding |
-| 11:00 a.m. IST — IBM interview | todo | |
-| After interview — debrief and choose one repair for Intel | todo | Question → what I said or wrote → where I got stuck → one Wednesday redo → Thursday retest without notes |
+| First half — CPUFreq, AMD CPPC vs Intel HWP, C-state residency, debugging story | todo | Policy vs measurement; evidence and validation |
+| Second half — one independent C drill from Monday’s weakest area | todo | Edge tests, time and auxiliary space |
+| Evening — short Intel mock | todo | One gap to redo Wednesday and retest Thursday |
 
 ### Wed 16 Dec — last repairs
 

@@ -527,7 +527,7 @@ Teaching format: hands-on whiteboard mentoring. Start with a concrete puzzle and
 
 ### Monday 14 December checkpoint — core C and DSA recall
 
-IBM Linux Kernel Developer interview: Tuesday 15 December, 11:00 a.m. IST. Finish the checkpoint Monday; Tuesday morning is light recall only. Intel remains Friday 18 December.
+The IBM interview was cancelled. Intel on Friday 18 December is the only interview target. Treat earlier drills as a reference, not a backlog.
 
 Use the sequence below for the first-half recall and the first practical C slot. It takes priority over optional DSA picks and old redos; keep the kernel debugging lab and mocks. Use provided boilerplate and tests, then write one representative function independently per session.
 
@@ -536,7 +536,7 @@ Use the sequence below for the first-half recall and the first practical C slot.
 - **Sat 12:** Linked-list reversal and stack/queue operations. Trace push/pop, enqueue/dequeue, and circular-buffer wraparound. Implement one operation; check empty/full behavior.
 - **Sun 13:** Bubble, selection, and insertion sort. Trace each on a tiny array with duplicates; implement insertion sort. Recall best/worst time, stability, and extra space.
 - **Mon 14:** Merge sort, quicksort, and heapsort. Trace merge, partition, and sift-down; implement one helper. Know when counting and radix sort apply and what extra space or input assumptions they need.
-- **Mon 14 evening:** Closed-notes checkpoint, before the IBM interview: explain array versus linked-list tradeoffs, trace one list mutation and both stack and queue operations, and compare the sorts from memory. Write one randomly chosen list, stack, queue, or sorting function from its signature. Test empty/singleton inputs and relevant duplicates or boundary cases; record gaps and redo the weakest one.
+- **Mon 14 evening:** Closed-notes checkpoint, for Intel: explain array versus linked-list tradeoffs, trace one list mutation and both stack and queue operations, and compare the sorts from memory. Write one randomly chosen list, stack, queue, or sorting function from its signature. Test empty/singleton inputs and relevant duplicates or boundary cases; record gaps and redo the weakest one.
 
 ### Common interview problems — swap into the daily C slot
 
@@ -681,15 +681,19 @@ Every line, and for each the question "how did you prove it?".
 
 ---
 
-# Day 13 — Tuesday 15 December — IBM interview, 11:00 a.m. IST
+# Day 13 — Tuesday 15 December — Intel rehearsal
 
-## Before 11:00 a.m. — light recall only
+## First half — power and debugging recall
 
-Rehearse your intro, one kernel debugging story, and one process/memory answer. No new topics or timed coding. Keep the interview slot clear.
+Explain what a CPUFreq policy controls versus what you measured. Trace your AMD P-state/CPPC path, then contrast it with Intel HWP and C-state residency. Rehearse your QEMU/KVM/EDK2 debugging story: symptom, hypothesis, evidence, fix, validation.
 
-## After the interview — debrief
+## Second half — one independent C drill
 
-While it is fresh, write down the question, what you actually said or coded, and where you hesitated or went off track. Separate observed feedback from guesses about how it went. Pick the one gap most likely to transfer to Intel: concept recall, coding or edge cases, debugging evidence, or communicating under pressure. Write one specific redo for Wednesday and try it Thursday without notes, using a slightly different question. Keep Tuesday evening light.
+Pick the weakest topic from Monday: palindrome, linked list, stack, queue, or sorting. Use a provided harness, test edge cases, and justify worst-case time and auxiliary space.
+
+## Evening — short Intel mock
+
+Practise your intro, one power or debugging question, and one OS fundamentals question. Pick one concrete gap to redo Wednesday and retest Thursday without notes. The CPUFreq module lab is optional after Intel, not catch-up work.
 
 ---
 
